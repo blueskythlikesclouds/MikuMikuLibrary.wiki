@@ -10,6 +10,12 @@ This tool allows you to view, modify and replace model/texture/sprite files from
 * You don't really need to worry if you have a NVIDIA or AMD GPU, but Intel iGPUs seem to cause issues, such as nothing being drawn, or just a direct crash. However, this does not mean it will not work for you.
 
 # Working with models
+* [File system](#file-system)
+* [Configurations](#configurations)
+* [Ripping models](#ripping-models)
+* [Modifying models](#modifying-models)
+
+## File system
 You can find models and textures in:
 * *rom/objset* folder in DT/F/FT
 * *rom/objset.psarc* file in F Vita
@@ -66,23 +72,37 @@ Make sure you made your configurations properly.
 ### Replacing DT/F/FT model with DT/F/FT model
 * Right click on the model node you would like to replace, and select your _obj.bin file. Make sure _tex.bin is also in the same directory, so the textures can be replaced.
 * If you are porting from DT/FT to F, the model will most likely look awful. To solve this, after doing the replacement, right click on the model, and click "Set all shaders to BLINN". It's not visually the best since it's not a skin/cloth/hair shader but it makes it look much better.
-* Save your changes.
 * You might also want to transfer the skin parameter text files. They are used for the physics bones and usually named as *ext_skp_meshNameHere.txt*. You can find them in *rom/skin_param* folder.
 ### Replacing F 2nd/X model with DT/F/FT model
 * Right click on the model node you would like to replace, and select your .osd file. Make sure .txd and .txi are also in the same directory, so the textures can be replaced.
 * If you are porting to FT, the model won't appear. To solve this, right click on the model and click "Convert triangles to triangle strips"
-* Save your changes.
 * Since F 2nd/X skin parameter files are binary files, it is not possible to port them over.
 ### Replacing DT/F/FT/F 2nd/X model with F 2nd/X model
 * This is not possible yet.
+### Replacing DT/F/FT model with FBX/DAE model
+* Make sure you rig your model to the models ripped with the program. Also make sure every bone exists in the game.
+* Transformations are a bit weird, so it's better if your units are meters.
+* Save your .fbx/.dae from your 3D modeling software (Blender, 3DS Max or Maya, whatever), and move every texture the model uses to same directory as the .fbx/.dae file.
+* Right click on the model node you would like to replace, and select your .fbx/.dae file.
+* The grid in the model viewer should help you to determine if rotation/scale looks correct. If your model appears to be rotated by 90 degrees on the Z axis, try exporting as Z-up, or Y-up.
+* If you are porting to DT, there's a high possibility your model won't have any bone movement. This is because the importer assigns BLINN shaders to materials by default, and BLINN shader in DT does not have any skinning. You could try changing the shaders in materials to SKIN or CLOTH.
+* You can also enable alpha in your materials by making IsAlphaEnabled property true.
+
+And obviously, after all of this, save your changes.  
+Make sure you save in correct configuration directories, so the IDs can be fixed and the texture database can be updated.
+
+There are a few things you should know:
+* The names and IDs of your meshes should be the same as original meshes.
+    * The program already updates the IDs of meshes when you replace the models and save them.
+* The reason for this is, the game actually uses the ID of mesh for rendering it instead of the name. So for example, in FT, when the game wants to use Miku's body, it tries to find a mesh with ID 7, if it cannot find it, it simply doesn't show anything.
+* Mesh name in this case is used for finding the skin parameter text file. If it cannot find any, game gets stuck in infinite loading whenever you try to enter a PV.
 
 # Working with textures
 # Working with sprites
-You can find sprites in *rom/2d* folder, or in *rom/2d.psarc* file if you are working with Vita. They are stored in .farc files, named as such: *spr_anything_here.farc*
-
-No configuration is required for working with sprites.
-
-Currently, you cannot view or modify sprites from F 2nd or X.
+* You can find sprites in *rom/2d* folder, or in *rom/2d.psarc* file if you are working with Vita. 
+    * Sprites are stored in .farc files, named as such: *spr_anything_here.farc*
+* No configuration is required for working with sprites.
+* Currently, you cannot view or modify sprites from F 2nd or X.
 
 ## Ripping sprites
 * Open the sprite .bin or .farc you would like to rip from.
