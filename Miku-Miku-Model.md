@@ -14,6 +14,7 @@ This tool allows you to view, modify and replace model/texture/sprite files from
 * [Configurations](#configurations)
 * [Ripping models](#ripping-models)
 * [Modifying models](#modifying-models)
+* [Model viewer](#model-viewer)
 
 ## File system
 You can find models and textures in:
@@ -80,7 +81,7 @@ Make sure you made your configurations properly.
 ### Replacing F 2nd/X model with DT/F/FT/F 2nd/X model
 * This is not possible yet.
 ### Replacing DT/F/FT model with FBX/DAE model
-* Make sure you rig your model to the models ripped with the program. Also make sure every bone exists in the game.
+* Make sure you rig your models to models ripped from this program. Also ensure every bone exists in the original model, or bone database.
 * Transformations are a bit weird, so it's better if your units are meters.
 * Save your .fbx/.dae from your 3D modeling software (Blender, 3DS Max or Maya, whatever), and move every texture the model uses to same directory as the .fbx/.dae file.
 * Right click on the model node you would like to replace, and select your .fbx/.dae file.
@@ -96,9 +97,43 @@ There are a few things you should know:
     * The program already updates the IDs of meshes when you replace the models and save them.
 * The reason for this is, the game actually uses the ID of mesh for rendering it instead of the name. So for example, in FT, when the game wants to use Miku's body, it tries to find a mesh with ID 7, if it cannot find it, it simply doesn't show anything.
 * Mesh name in this case is used for finding the skin parameter text file. If it cannot find any, game gets stuck in infinite loading whenever you try to enter a PV.
+## Model viewer
+* You can view models in a 3D viewport when you click on them.
+* There's a high possibility that nothing will render if you have an Intel iGPU. Does not mean it won't work for you, though.
+### Controls
+* You use WASD or left mouse button to move the camera.
+* You use the wheel to zoom in or out.
+* You use right mouse button to rotate the camera.
+* If you press shift while moving the camera, it will move faster. Same applies to zooming.
+* If you press ctrl while moving the camera, it will move slower. Same applies to zooming. I don't recommend using this with WASD keys, though.
 
 # Working with textures
+* [File system](#file-system-1)
+* [Ripping textures](#ripping-textures)
+* [Modifying textures](#modifying-textures)
+* [Texture viewer](#texture-viewer)
+## File system
+It's the same as [model file system](#file-system), so check that out.
+## Ripping textures
+* Open the _tex.bin, .txd or .farc you want to rip from.
+* Expand the texture set node, from there, expand *Textures* as well.
+* Right click on the texture node you want to rip and click *Export*.
+* Save the texture as either DDS or PNG, your choice.
+* You can also batch export every texture by clicking *Export All* from texture set node's menu, but that will export DDS and PNG depending on the compression type.
+## Modifying textures
+* Right click on the texture node you want to replace and click *Replace*.
+* Select a DDS or PNG to replace with. Easy, right?
+## Texture viewer
+You can view a texture by clicking on the texture node.
+### Controls
+* Press the left or right arrow keys to swap between mipmaps.
+* Press the up or down arrow keys to swap between cubemap sides, if they exist, that is.
+
 # Working with sprites
+* [File system](#file-system-2)
+* [Ripping sprites](#ripping-sprites)
+* [Modifying sprites](#modifying-sprites)
+## File system
 * You can find sprites in *rom/2d* folder, or in *rom/2d.psarc* file if you are working with Vita. 
     * Sprites are stored in .farc files, named as such: *spr_anything_here.farc*
 * No configuration is required for working with sprites.
@@ -110,11 +145,11 @@ There are a few things you should know:
 * A save file dialog will appear, where you have to select a folder to save sprites in.
 * After doing so, every sprite will be saved as PNG in the directory.
 
-You can also rip sprite sheets from the Texture Set node, but would you actually like to do that?
+You can also rip sprite sheets from the *Texture Set* node, but would you actually like to do that?
 ## Modifying sprites
 * Open the sprite .bin or .farc you would like to modify.
-* Expand the sprite node and find the node called `Texture Set`, then expand it.
+* Expand the sprite node and find the node called *Texture Set*, then expand it.
 * After doing so, you will see more nodes. These are the sprite sheets that sprites are stored in.
-* You will be modifying these sprite sheets. Find the sprite sheet you want to modify, and export is as **PNG**.
+* You will be modifying these sprite sheets. Find the sprite sheet you want to modify, and export is as *PNG*.
 * Do your modifications to the PNG (you might want to flip it vertically before and after editing), and replace the node with the PNG you modified.
 * Save your changes. You might notice a drastic increase in file size, and that is all right.
