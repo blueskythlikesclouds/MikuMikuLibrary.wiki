@@ -152,4 +152,4 @@ You can also rip sprite sheets from the *Texture Set* node, but would you actual
 * After doing so, you will see more nodes. These are the sprite sheets that sprites are stored in.
 * You will be modifying these sprite sheets. Find the sprite sheet you want to modify, and export is as *PNG*.
 * Do your modifications to the PNG (you might want to flip it vertically before and after editing), and replace the node with the PNG you modified.
-* Save your changes. You might notice a drastic increase in file size, and that is all right.
+* Save your changes. You might notice a drastic increase in file size, and that is OK.
