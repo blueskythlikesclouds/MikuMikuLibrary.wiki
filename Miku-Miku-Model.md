@@ -1,4 +1,4 @@
-This tool allows you to view, modify and replace model/texture/sprite files from almost all Project DIVA games. (and maybe Virtua Fighter and some SEGA RingEdge games)
+This tool allows you to modify and convert model, texture and sprite files from almost all Hatsune Miku: Project DIVA games. Also maybe some SEGA RingEdge games like Virtua Fighter 5 too, as well as Miracle Girls Festival.
 
 # Features
 * [Working with models](#working-with-models)
