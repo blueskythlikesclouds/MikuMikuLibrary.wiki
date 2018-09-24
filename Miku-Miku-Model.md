@@ -20,9 +20,11 @@ They are stored in .farc files, which might have these names:
     * For example, mikitm.farc contains Miku's modules, rinitm.farc contains Rin's modules, cmnitm.farc contains certain accessories, etc.
     * In FT, F 2nd and X, modules are in their own .farc instead of a whole one, eg. mikitm000.farc, mikitm001.farc etc.
     * Miku's .farc files from DT are quite big (about 900 MB when uncompressed!) so if you don't have much ram, you might get out of memory exception when you try to open it. In that case, you would have to extract the .farc with an external tool, like FarcPack.
-* Files starting with *stg* usually means that it contains stage models. eg. stgpv600.farc from F which is Cat Food's stage models. However, it's not recommended to work with them right now, with X stages being an exception. They are OK.
+* Files starting with *stg* usually means that it contains stage models. 
+    * For example, stgpv600.farc from F which is Cat Food's stage models.
+    * It's not recommended to work with stage models right now, however edit mode and X stages should be alright.
 
-## Before getting started
+## Configurations
 Before working with models, you should make configurations for your game in the program. However, this is not required for F 2nd and X.
 
 You can open the configuration editor from *Configurations* in the menu.
@@ -51,9 +53,32 @@ In case you want to restore your old database files, MMM creates a folder called
 
 In case your configuration file (MikuMikuModel.xml) somehow gets corrupted (usually XML exceptions at the start of program is a sign to this), MMM also makes a backup of the configuration XML.
 
+## Ripping models
+* Open the _obj.bin, .osd or .farc file that you would like to rip from.
+* Right click on the model node and click *Export*.
+* Save the model in a directory as DAE.
+    * This is important because FBX does weird things to the UV maps and OBJ doesn't keep the rigging.
+* Your model will be saved as DAE and textures will be saved as either DDS or PNG (depends on the compression type used) in the same directory.
+
+## Modifying models
+Make sure you made your configurations properly.
+
+### Replacing DT/F/FT model with DT/F/FT model
+* Right click on the model node you would like to replace, and select your _obj.bin file. Make sure _tex.bin is also in the same directory, so the textures can be replaced.
+* If you are porting from DT/FT to F, the model will most likely look awful. To solve this, after doing the replacement, right click on the model, and click "Set all shaders to BLINN". It's not visually the best since it's not a skin/cloth/hair shader but it makes it look much better.
+* Save your changes.
+* You might also want to transfer the skin parameter text files. They are used for the physics bones and usually named as *ext_skp_meshNameHere.txt*. You can find them in *rom/skin_param* folder.
+### Replacing F 2nd/X model with DT/F/FT model
+* Right click on the model node you would like to replace, and select your .osd file. Make sure .txd and .txi are also in the same directory, so the textures can be replaced.
+* If you are porting to FT, the model won't appear. To solve this, right click on the model and click "Convert triangles to triangle strips"
+* Save your changes.
+* Since F 2nd/X skin parameter files are binary files, it is not possible to port them over.
+### Replacing DT/F/FT/F 2nd/X model with F 2nd/X model
+* This is not possible yet.
+
 # Working with textures
 # Working with sprites
-You can find sprites in `rom/2d` folder, or in `rom/2d.psarc` file if you are working with Vita. They are stored in .farc files, named as such: `spr_anything_here.farc`
+You can find sprites in *rom/2d* folder, or in *rom/2d.psarc* file if you are working with Vita. They are stored in .farc files, named as such: *spr_anything_here.farc*
 
 No configuration is required for working with sprites.
 
