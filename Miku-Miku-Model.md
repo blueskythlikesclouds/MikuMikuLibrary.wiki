@@ -84,7 +84,7 @@ Make sure you made your configurations properly.
 * Make sure you rig your models to models ripped from this program. Also ensure every bone exists in the original model, or bone database.
 * Transformations are a bit weird, so it's better if your units are meters.
 * Save your .fbx/.dae from your 3D modeling software (Blender, 3DS Max or Maya, whatever), and move every texture the model uses to same directory as the .fbx/.dae file.
-* Right click on the model node you would like to replace, and select your .fbx/.dae file.
+* Right click on the model node you would like to replace, click *Replace*, and select your .fbx/.dae file.
 * The grid in the model viewer should help you to determine if rotation/scale looks correct. If your model appears to be rotated by 90 degrees on the Z axis, try exporting as Z-up, or Y-up.
 * If you are porting to DT, there's a high possibility your model won't have any bone movement. This is because the importer assigns BLINN shaders to materials by default, and BLINN shader in DT does not have any skinning. You could try changing the shaders in materials to SKIN or CLOTH.
 * You can also enable alpha in your materials by making IsAlphaEnabled property true.
