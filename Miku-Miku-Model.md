@@ -71,11 +71,11 @@ In case your configuration file (MikuMikuModel.xml) somehow gets corrupted (usua
 Make sure you made your configurations properly.
 
 ### Replacing DT/F/FT model with DT/F/FT model
-* Right click on the model node you would like to replace, and select your _obj.bin file. Make sure _tex.bin is also in the same directory, so the textures can be replaced.
+* Right click on the model node you would like to replace, click *Replace*, and select your _obj.bin file. Make sure _tex.bin is also in the same directory, so the textures can be replaced.
 * If you are porting from DT/FT to F, the model will most likely look awful. To solve this, after doing the replacement, right click on the model, and click "Set all shaders to BLINN". It's not visually the best since it's not a skin/cloth/hair shader but it makes it look much better.
 * You might also want to transfer the skin parameter text files. They are used for the physics bones and usually named as *ext_skp_meshNameHere.txt*. You can find them in *rom/skin_param* folder.
 ### Replacing DT/F/FT model with F 2nd/X model
-* Right click on the model node you would like to replace, and select your .osd file. Make sure .txd and .txi are also in the same directory, so the textures can be replaced.
+* Right click on the model node you would like to replace, click *Replace*, and select your .osd file. Make sure .txd and .txi are also in the same directory, so the textures can be replaced.
 * If you are porting to FT, the model won't appear. To solve this, right click on the model and click "Convert triangles to triangle strips"
 * Since F 2nd/X skin parameter files are binary files, it is not possible to port them over.
 ### Replacing F 2nd/X model with DT/F/FT/F 2nd/X model
