@@ -1,4 +1,4 @@
-This tool allows you to modify and convert model, texture and sprite files from almost all Hatsune Miku: Project DIVA games. Also maybe some SEGA RingEdge games like Virtua Fighter 5 too, as well as Miracle Girls Festival.
+This tool can be used to modify models, textures and sprites from almost all Project DIVA games. Some games which share the same file formats should technically work, as well. (such as Virtua Fighter 5, or Miracle Girls Festival)
 
 # Features
 * [Working with models](#working-with-models)
@@ -6,8 +6,8 @@ This tool allows you to modify and convert model, texture and sprite files from 
 * [Working with sprites](#working-with-sprites)
 
 # Requirements
-* A graphics card which supports at least OpenGL 3.3 for the model viewer.
-* You don't really need to worry if you have a NVIDIA or AMD GPU, but Intel iGPUs seem to cause issues, such as nothing being drawn, or just a direct crash. However, this does not mean it will not work for you.
+* A graphics card with at least OpenGL 3.3 support for the model viewer.
+    * If your graphics card is NVIDIA or AMD, most of the time there is nothing you need to be worried about. However, if it is Intel iGPU, there is a high chance nothing will be shown in the model viewer, or a direct crash. This does not mean it will not work for you though.
 
 # Working with models
 * [File system](#file-system)
@@ -17,67 +17,73 @@ This tool allows you to modify and convert model, texture and sprite files from 
 * [Model viewer](#model-viewer)
 
 ## File system
-You can find models and textures in:
+Model files are stored in:
 * *rom/objset* folder in DT/F/FT
 * *rom/objset.psarc* file in F Vita
 * *rom/data.psarc* file in F 2nd and X
 
-They are stored in .farc files, which might have these names:
-* File names ending with *itm* usually means that it contains character modules or accessories. 
-    * For example, mikitm.farc contains Miku's modules, rinitm.farc contains Rin's modules, cmnitm.farc contains certain accessories, etc.
-    * In FT, F 2nd and X, modules are in their own .farc instead of a whole one, eg. mikitm000.farc, mikitm001.farc etc.
-    * Miku's .farc files from DT are quite big (about 900 MB when uncompressed!) so if you don't have much ram, you might get out of memory exception when you try to open it. In that case, you would have to extract the .farc with an external tool, like FarcPack.
-* Files starting with *stg* usually means that it contains stage models. 
-    * For example, stgpv600.farc from F which is Cat Food's stage models.
-    * It's not recommended to work with stage models right now, however edit mode and X stages should be alright.
+They are stored within .farc files, which are usually named like this:
+* Files ending with *itm* mean that they contain character modules or accessories.
+    * For example, *mikitm.farc* contains Miku's modules meanwhile *cmnitm.farc* contains certain accessories.
+    * In FT, F 2nd and X, character modules are not stored in a big .farc file. Each module is in their own .farc, such as mikitm000.farc, mikitm001.farc, etc.
+    * Miku's .farc files from DT are very big, almost 1 GB when uncompressed, so if you don't have enough memory, the tool might not be able to open the .farc file. In that case, you can try extracting the .farc with a standalone tool like FarcPack. 
+* Files starting with *stg* means that it contains stage models. 
+    * For example, stgpv600.farc from F contains Cat Food's stage models.
+    * Currently, it's not recommended to work with stages. However, edit mode stages and X stages are fine.
 
 ## Configurations
-Before working with models, you should make configurations for your game in the program. However, this is not required for F 2nd and X.
+Before working with models, you need to make configurations for each Project DIVA game you own to have successful results.
 
-You can open the configuration editor from *Configurations* in the menu.
+You don't need to do this for F 2nd and X, however.
 
-After creating a configuration for your game, you need to set three files:
-* Object database, which contains info about all _obj.bin files, and their meshes. This database will be used to update the IDs of meshes whenever you save a new file. Otherwise, the model will not be visible if IDs do not match.
+You can configure from the Configurations menu.
+
+After creating a configuration for your game, you need to set three database files:
+* Object database, which contains certain model and mesh info. This database will be used to fix IDs of meshes within your newly saved file, which is required for making meshes appear in game.
     * The file you are looking for is *obj_db.bin*, which is stored in *rom/objset*.
-* Texture database, which contains the names and IDs of every texture in the whole objset folder. This database is used to set names for textures in models, and it will be updated with new IDs whenever you save a new model file. Otherwise, the game will most likely show very unintended behavior, and the textures in the program will not have proper names.
+* Texture database, which contains the IDs and names of textures used by game. This database will be used to give proper names to textures whenever you open a model file in the tool. It will be also updated with the new textures whenever you save a new file, which is required for textures to work correctly in game.
     * The file you are looking for is *tex_db.bin*, which is stored in *rom/objset*.
-* Bone database, which contains information about character skeletons and their bones. This will be used to fix the IDs of bones whenever you save a new file. Otherwise, it will result in incorrectly skinned models, or no model visible at all.
+* Bone database, which contains skeleton and bone information for each character. This database will be used to fix IDs of bones whenever you save a new file, which is required for skinning to appear correctly in game.
     * The file you are looking for is *bone_data.bin*, which is stored in the *rom* folder.
 
-Whenever you open a new model file, MMM attempts to find the right configuration by comparing the paths of file you opened and the object database file path.
+Whenever you open a model file, the tool selects a configuration by comparing the path of opened model file and object database paths of all configurations.
 
-So for example, let's say you made your configuration for F in NPEB02013/rom/objset folder. If you open mikitm.farc in that folder, it will detect that and load the right configuration. This way, the textures will be properly named.
+Let's say you made a F configuration in NPUB31241/rom/objset folder. When you open a file in that directory, the tool will select F configuration since opened file was in F's config directory. Due to this, textures will have their names picked from F's texture database.
 
-It is also used with saving, too. If you replace a model within mikitm.farc and save it in NPEB02013/rom/objset, it will detect the right configuration and fix the model up for the game, update the texture database and save it to NPEB02013/rom/objset/tex_db.bin path.
+When you save file, it is required to save in config directories so certain fixes can be applied to the file. This includes:
+* Mesh ID fixing with object database
+* Bone ID fixing with bone database
+* Texture ID fixing with texture database and updating the database with new textures.
+    * Using the previous example I gave earlier, if you save in NPUB31241/rom/objset, program will pick F's config for these fixes, apply them, then save new texture database to NPUB31241/rom/objset/tex_db.bin
 
-It is even used when you do replacement. If you replace mikitm001_obj.bin with FT's mikitm001_obj.bin, it will attempt to detect the right configuration by using the path of file you selected for replacement. For this reason, you would need to make a configuration for FT too, so it could replace the model with proper texture names.
+When you replace a file with another in the tool, the tool picks a config by using selected file's path for comparison. For example, if you replace F's mikitm001_obj.bin with FT's mikitm001_obj.bin, the tool will select FT's config and load correct texture names. Due to this, a configuration for FT is also required.
 
-Long story short, you better make configurations for every Project DIVA game you have.
+Long story short, it's better if you make configurations for each Project DIVA game you own and work within their config directories.
 
-Your files don't necessarily need to be exactly where object database file is. Using the previous example I gave, saving in NPEB02013/rom/objset/modded_files will also work. As long as it's the root folder or a subfolder, it is going to work.
+It isn't mandatory for files to be in exact config directory. If it is in NPUB31241/rom/objset/new_files, the tool will still be able to pick correct configuration. So as long as your files are in the root directory or in a subdirectory, it is going to work as expected.
 
-In case you want to restore your old database files, MMM creates a folder called *Backup* in its own directory and makes a copy of each database file there.
+If you want to restore your old database files, Miku Miku Model does backups of them in a Backups directory, found where the executable is.
 
-In case your configuration file (MikuMikuModel.xml) somehow gets corrupted (usually XML exceptions at the start of program is a sign to this), MMM also makes a backup of the configuration XML.
+If your configuration .xml somehow gets corrupted (MikuMikuModel.xml), Miku Miku Model also makes a backup of it.
 
 ## Ripping models
-* Open the _obj.bin, .osd or .farc file that you would like to rip from.
-* Right click on the model node and click *Export*.
-* Save the model in a directory as DAE.
-    * This is important because FBX does weird things to the UV maps and OBJ doesn't keep the rigging.
-* Your model will be saved as DAE and textures will be saved as either DDS or PNG (depends on the compression type used) in the same directory.
+* Open the model file you want to rip, which is either _obj.bin or .osd. You could also open the corresponding .farc file.
+* Do a right click on the model and click *Export*.
+* Save the model as .dae.
+    * Don't try .fbx or .obj, it gives unexpected results.
+* Textures are also going to be saved as either .dds or .png, which is dependant on their compression types.
 
 ## Modifying models
-Make sure you made your configurations properly.
+Please don't forget to make your configurations if you want everything to work properly.
 
 ### Replacing DT/F/FT model with DT/F/FT model
-* Right click on the model node you would like to replace, click *Replace*, and select your _obj.bin file. Make sure _tex.bin is also in the same directory, so the textures can be replaced.
-* If you are porting from DT/FT to F, the model will most likely look awful. To solve this, after doing the replacement, right click on the model, and click "Set all shaders to BLINN". It's not visually the best since it's not a skin/cloth/hair shader but it makes it look much better.
-* You might also want to transfer the skin parameter text files. They are used for the physics bones and usually named as *ext_skp_meshNameHere.txt*. You can find them in *rom/skin_param* folder.
+* Do a right click on the model you would like to replace, and click *Replace*. Select your _obj.bin file and ensure corresponding _tex.bin texture file exists.
+* If you are porting from DT/FT to F, the model will have wrong shading. To fix this, after doing the replacement, do a right click on the model node and click "Set all shaders to BLINN". It's not the best since it's not cloth/skin/hair shading, but it looks much better.
+* You should also want to transfer skin parameter files over. They are used for physics bones and are usually named as *ext_skp_meshNameHere.txt*. You can find them in *rom/skin_param* folder.
 ### Replacing DT/F/FT model with F 2nd/X model
-* Right click on the model node you would like to replace, click *Replace*, and select your .osd file. Make sure .txd and .txi are also in the same directory, so the textures can be replaced.
-* If you are porting to FT, the model won't appear. To solve this, right click on the model and click "Convert triangles to triangle strips"
-* Since F 2nd/X skin parameter files are binary files, it is not possible to port them over.
+* Do a right click on the model you would like to replace, and click *Replace*. Select your .osd file and ensure corresponding .txd and .txi texture files exist.
+* If you are porting to FT, the model won't be visible in game. To solve this, after doing the replacement, do a right click on the model node and click "Convert triangles to triangle strips"
+* Since F 2nd/X skin parameter files are binary, it is not possible to port them over.
 ### Replacing F 2nd/X model with DT/F/FT/F 2nd/X model
 * This is not possible yet.
 ### Replacing DT/F/FT model with FBX/DAE model
@@ -89,23 +95,22 @@ Make sure you made your configurations properly.
 * If you are porting to DT, there's a high possibility your model won't have any bone movement. This is because the importer assigns BLINN shaders to materials by default, and BLINN shader in DT does not have any skinning. You could try changing the shaders in materials to SKIN or CLOTH.
 * You can also enable alpha in your materials by making IsAlphaEnabled property true.
 
-And obviously, after all of this, save your changes.  
-Make sure you save in correct configuration directories, so the IDs can be fixed and the texture database can be updated.
+And obviously, after doing everything, save your changes.  
+Make sure you save in correct configuration directories to apply fixes and update the texture database.
 
 There are a few things you should know:
-* The names and IDs of your meshes should be the same as original meshes.
-    * The program already updates the IDs of meshes when you replace the models and save them.
-* The reason for this is, the game actually uses the ID of mesh for rendering it instead of the name. So for example, in FT, when the game wants to use Miku's body, it tries to find a mesh with ID 7, if it cannot find it, it simply doesn't show anything.
-* Mesh name in this case is used for finding the skin parameter text file. If it cannot find any, game gets stuck in infinite loading whenever you try to enter a PV.
+* Names and IDs of new meshes should be the same as original ones.
+    * The tool already fixes them when you replace and save your file.
+* This is required because game uses IDs to identify meshes, not their names. For example, when game wants to render Miku's body in FT, it searches for a mesh with an ID of 7. If it cannot find it, it simply does not show anything.
+* Mesh names in this case are used to locate skin parameter files. If it is missing, game gets stuck on infinite loading whenever you try to enter a PV.
 ## Model viewer
-* You can view models in a 3D viewport when you click on them.
-* There's a high possibility that nothing will render if you have an Intel iGPU. Does not mean it won't work for you, though.
+You can view models on a 3D viewport by clicking on them.
 ### Controls
-* You use WASD or left mouse button to move the camera.
-* You use the wheel to zoom in or out.
-* You use right mouse button to rotate the camera.
-* If you press shift while moving the camera, it will move faster. Same applies to zooming.
-* If you press ctrl while moving the camera, it will move slower. Same applies to zooming. I don't recommend using this with WASD keys, though.
+* WASD and left mouse button: Move the camera.
+* Mouse wheel: Zoom the camera.
+* Right mouse button: Rotate the camera.
+* Shift: Move or zoom faster while doing so.
+* Ctrl: Move or zoom slower while doing so. Not recommended to be used with WASD.
 
 # Working with textures
 * [File system](#file-system-1)
