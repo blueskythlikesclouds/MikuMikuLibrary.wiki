@@ -46,7 +46,7 @@ There are three files you must set:
 * Bone database, which contains the skeletal and bone information of each character. It is used to fix the ID of bones when you save a new file, which is required for skinning to appear correctly.
     * The name of the file you are looking for is *bone_data.bin* and it is located in the *rom* folder.
 
-When you open a file, the program tries to find the correct configuration by comparing the path of the file and the object database paths of the configurations.
+When you open a file, the program tries to find the correct configuration by comparing the path of the file and the object database path of the configurations.
 
 Let's say you made a F configuration in NPUB31241/rom/objset folder.
 If you open a file in that folder, the tool will select the F configuration and name the textures accordingly.
