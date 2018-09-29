@@ -6,6 +6,7 @@ This tool can be used to modify models, textures and sprites from almost all Pro
 * [Working with sprites](#working-with-sprites)
 
 # Requirements
+* .NET Framework 4.7.1
 * A graphics card that supports at least OpenGL 3.3, for the model viewer.
     * If your graphics card is NVIDIA or AMD, you don't have anything to worry about. If not, nothing appears in the model viewer or the program crashes directly, but that doesn't mean it won't work for you.
 
