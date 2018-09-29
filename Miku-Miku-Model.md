@@ -1,4 +1,4 @@
-This tool can be used to modify models, textures and sprites from almost all Project DIVA games. Some games which share the same file formats should technically work, as well. (such as Virtua Fighter 5, or Miracle Girls Festival)
+This tool can be used to modify models, textures and sprites from almost all Project DIVA games. Some games which share the same file formats should also technically work. (such as Virtua Fighter 5, or Miracle Girls Festival)
 
 # Features
 * [Working with models](#working-with-models)
@@ -6,8 +6,8 @@ This tool can be used to modify models, textures and sprites from almost all Pro
 * [Working with sprites](#working-with-sprites)
 
 # Requirements
-* A graphics card with at least OpenGL 3.3 support for the model viewer.
-    * If your graphics card is NVIDIA or AMD, most of the time there is nothing you need to be worried about. However, if it is Intel iGPU, there is a high chance nothing will be shown in the model viewer, or a direct crash. This does not mean it will not work for you though.
+* A graphics card that supports at least OpenGL 3.3, for the model viewer.
+    * If your graphics card is NVIDIA or AMD, you don't have anything to worry about. If not, nothing appears in the model viewer or the program crashes directly, but that doesn't mean it won't work for you.
 
 # Working with models
 * [File system](#file-system)
@@ -22,47 +22,52 @@ Model files are stored in:
 * *rom/objset.psarc* file in F Vita
 * *rom/data.psarc* file in F 2nd and X
 
-They are stored within .farc files, which are usually named like this:
-* Files ending with *itm* mean that they contain character modules or accessories.
+They are stored in .farc files, which are named like this:
+* Files ending with *itm* contain character modules or accessories.
     * For example, *mikitm.farc* contains Miku's modules meanwhile *cmnitm.farc* contains certain accessories.
-    * In FT, F 2nd and X, character modules are not stored in a big .farc file. Each module is in their own .farc, such as mikitm000.farc, mikitm001.farc, etc.
-    * Miku's .farc files from DT are very big, almost 1 GB when uncompressed, so if you don't have enough memory, the tool might not be able to open the .farc file. In that case, you can try extracting the .farc with a standalone tool like FarcPack. 
-* Files starting with *stg* means that it contains stage models. 
+    * Models are stored in their own .farc files instead of big ones in FT, F 2nd and X. eg. mikitm000.farc, mikitm001.farc
+    * In DT, Miku's .farc files are extremely big, almost 1 GB when they are decompressed, and you may not be able to open them if you do not have enough memory. In this case, you must extract the files with a separate program such as FarcPack.
+* Files starting with *stg* contain stage models. 
     * For example, stgpv600.farc from F contains Cat Food's stage models.
-    * Currently, it's not recommended to work with stages. However, edit mode stages and X stages are fine.
+    * It's not recommended to work with stages at the moment. However, edit mode stages and X stages are fine.
 
 ## Configurations
-Before working with models, you need to make configurations for each Project DIVA game you own to have successful results.
+Before you work with models, you need to make configurations for each game to get correct results.
 
-You don't need to do this for F 2nd and X, however.
+However you do not need to do this for F 2nd and X.
 
-You can configure from the Configurations menu.
+You can make your configurations from the *Configurations* menu.
 
-After creating a configuration for your game, you need to set three database files:
-* Object database, which contains certain model and mesh info. This database will be used to fix IDs of meshes within your newly saved file, which is required for making meshes appear in game.
-    * The file you are looking for is *obj_db.bin*, which is stored in *rom/objset*.
-* Texture database, which contains the IDs and names of textures used by game. This database will be used to give proper names to textures whenever you open a model file in the tool. It will be also updated with the new textures whenever you save a new file, which is required for textures to work correctly in game.
-    * The file you are looking for is *tex_db.bin*, which is stored in *rom/objset*.
-* Bone database, which contains skeleton and bone information for each character. This database will be used to fix IDs of bones whenever you save a new file, which is required for skinning to appear correctly in game.
-    * The file you are looking for is *bone_data.bin*, which is stored in the *rom* folder.
+There are three files you must set:
+* Object database, which contains info about models and their meshes. It is used to fix ID of meshes when you save a new file, which is required to make meshes appear in game.
+    * The name of the file you are looking for is *obj_db.bin* and it is located in the *rom/objset* folder.
+* Texture database, which contains the ID and name of textures. It is used to give correct names to textures when you open a new file. When you save a new file, it is updated with the ID and name of new textures.
+    * The name of the file you are looking for is *tex_db.bin* and it is located in the *rom/objset* folder.
+* Bone database, which contains the skeletal and bone information of each character. It is used to fix the ID of bones when you save a new file, which is required for skinning to appear correctly.
+    * The name of the file you are looking for is *bone_data.bin* and it is located in the *rom* folder.
 
-Whenever you open a model file, the tool selects a configuration by comparing the path of opened model file and object database paths of all configurations.
+When you open a file, the program tries to find the correct configuration by comparing the path of the file and the object database paths of the configurations.
 
-Let's say you made a F configuration in NPUB31241/rom/objset folder. When you open a file in that directory, the tool will select F configuration since opened file was in F's config directory. Due to this, textures will have their names picked from F's texture database.
+Let's say you made a F configuration in NPUB31241/rom/objset folder.
+If you open a file in that folder, the tool will select the F configuration and name the textures accordingly.
 
-When you save file, it is required to save in config directories so certain fixes can be applied to the file. This includes:
-* Mesh ID fixing with object database
-* Bone ID fixing with bone database
-* Texture ID fixing with texture database and updating the database with new textures.
-    * Using the previous example I gave earlier, if you save in NPUB31241/rom/objset, program will pick F's config for these fixes, apply them, then save new texture database to NPUB31241/rom/objset/tex_db.bin
+When you save a new file, you need to save the file in the configuration directories so that the program will fix the saved file and update the texture database. 
 
-When you replace a file with another in the tool, the tool picks a config by using selected file's path for comparison. For example, if you replace F's mikitm001_obj.bin with FT's mikitm001_obj.bin, the tool will select FT's config and load correct texture names. Due to this, a configuration for FT is also required.
+The fixes include:
+* Fixing of mesh IDs with object database
+* Fixing of bone IDs with bone database
+* Texture ID fixing with texture database and updating and saving of texture database
+    * Based the previous example I gave, if you save the file in NPUB31241/rom/objset, the program will pick F's configuration, make the fixes accordingly and save new texture database to NPUB31241/rom/objset/tex_db.bin
 
-Long story short, it's better if you make configurations for each Project DIVA game you own and work within their config directories.
+When you replace a model file with another, the program selects a configuration using the file you selected to have the correct names for the textures. 
+
+For example, if you replace a F model file with a FT model file, the program finds the correct setting using the path of the FT file and names the textures accordingly. For this reason, you need to make the configuration for FT as well.
+
+In short, make configurations for all the games you have and perform your tasks in the folders you set up for configurations.
 
 It isn't mandatory for files to be in exact config directory. If it is in NPUB31241/rom/objset/new_files, the tool will still be able to pick correct configuration. So as long as your files are in the root directory or in a subdirectory, it is going to work as expected.
 
-If you want to restore your old database files, Miku Miku Model does backups of them in a Backups directory, found where the executable is.
+If you want to restore your old database files, Miku Miku Model does backup of them in a Backups directory, found where the executable is.
 
 If your configuration .xml somehow gets corrupted (MikuMikuModel.xml), Miku Miku Model also makes a backup of it.
 
