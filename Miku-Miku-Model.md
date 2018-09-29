@@ -130,7 +130,7 @@ It's the same as [model file system](#file-system), so you may want to look at i
 * Open the texture file with the _tex.bin or .txd extension that you want to rip. You can also open the .farc file that contains the file.
 * Right click on the texture you want to rip and press *Export*.
 * Save the texture as .png or .dds by your choice.
-* You can also batch export every texture by clicking *Export All* from texture set menu, but that will savr as .png or .dds depending on the compression type.
+* You can also batch export every texture by clicking *Export All* from texture set menu, but that will save as .png or .dds depending on the compression type.
 ## Modifying textures
 * Right click on the texture node you want to replace and click *Replace*.
 * Select a .dds or .png to replace with. Easy, right?
@@ -152,7 +152,7 @@ You can view a texture by clicking on the texture node.
 
 ## Ripping sprites
 * Open the sprite file with the .bin extension that you want to rip. You can also open the .farc file that contains the file.
-* Do a right click on the sprite node, and click `Export All`
+* Do a right click on the sprite node, and click *Export All*
 * A save file dialog will appear, where you have to select a folder to save sprites in.
 * After doing so, every sprite will be saved as .png in the directory.
 
