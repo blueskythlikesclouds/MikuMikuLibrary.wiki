@@ -57,7 +57,7 @@ The fixes include:
 * Fixing of mesh IDs with object database
 * Fixing of bone IDs with bone database
 * Texture ID fixing with texture database and updating and saving of texture database
-    * Based the previous example I gave, if you save the file in NPUB31241/rom/objset, the program will pick F's configuration, make the fixes accordingly and save new texture database to NPUB31241/rom/objset/tex_db.bin
+    * Bssed on the previous example I gave, if you save the file in NPUB31241/rom/objset, the program will pick F's configuration, make the fixes accordingly and save new texture database to NPUB31241/rom/objset/tex_db.bin
 
 When you replace a model file with another, the program selects a configuration using the file you selected to have the correct names for the textures. 
 
@@ -65,49 +65,50 @@ For example, if you replace a F model file with a FT model file, the program fin
 
 In short, make configurations for all the games you have and perform your tasks in the folders you set up for configurations.
 
-It isn't mandatory for files to be in exact config directory. If it is in NPUB31241/rom/objset/new_files, the tool will still be able to pick correct configuration. So as long as your files are in the root directory or in a subdirectory, it is going to work as expected.
+It isn't mandatory for files to be in exact config directory. Based on the previous example I gave, if it is in NPUB31241/rom/objset/new_files, the tool will still be able to pick the correct configuration. As long as your files are in the root directory or in a subdirectory, it is going to work as expected.
 
 If you want to restore your old database files, Miku Miku Model does backup of them in a Backups directory, found where the executable is.
 
 If your configuration .xml somehow gets corrupted (MikuMikuModel.xml), Miku Miku Model also makes a backup of it.
 
 ## Ripping models
-* Open the model file you want to rip, which is either _obj.bin or .osd. You could also open the corresponding .farc file.
-* Do a right click on the model and click *Export*.
+* Open the model file with the _obj.bin or .osd extension that you want to rip. You can also open the .farc file that contains the file.
+* Right click on the model and press *Export*.
 * Save the model as .dae.
-    * Don't try .fbx or .obj, it gives unexpected results.
-* Textures are also going to be saved as either .dds or .png, which is dependant on their compression types.
+    * Do not save as .fbx or .obj because it gives unwanted results.
+* The textures will also be saved as .dds or .png in the same folder, depending on the compression type.
 
 ## Modifying models
-Please don't forget to make your configurations if you want everything to work properly.
+If you want everything to work properly, please remember to make the configurations.
 
 ### Replacing DT/F/FT model with DT/F/FT model
-* Do a right click on the model you would like to replace, and click *Replace*. Select your _obj.bin file and ensure corresponding _tex.bin texture file exists.
-* If you are porting from DT/FT to F, the model will have wrong shading. To fix this, after doing the replacement, do a right click on the model node and click "Set all shaders to BLINN". It's not the best since it's not cloth/skin/hair shading, but it looks much better.
-* You should also want to transfer skin parameter files over. They are used for physics bones and are usually named as *ext_skp_meshNameHere.txt*. You can find them in *rom/skin_param* folder.
+* Right click on the model you want to replace and press *Replace*. Select the file with the _obj.bin extension and make sure that the corresponding _tex.bin file is in the same directory.
+* If you are porting from FT/DT to F, the model will have incorrect shading. To fix this, right click on the model and press "Set all shaders to BLINN" after replacing the model. It doesn't look exactly right, but still looks better.
+* You should also transfer skin parameter files. They are used for physics bones and are usually named as *ext_skp_meshNameHere.txt*. You can find them in *rom/skin_param* folder.
 ### Replacing DT/F/FT model with F 2nd/X model
-* Do a right click on the model you would like to replace, and click *Replace*. Select your .osd file and ensure corresponding .txd and .txi texture files exist.
-* If you are porting to FT, the model won't be visible in game. To solve this, after doing the replacement, do a right click on the model node and click "Convert triangles to triangle strips"
+* Right click on the model you want to replace and press *Replace*. Select the file with the .osd extension and make sure that the corresponding .txd and .txi files are in the same directory.
+* If you are porting to FT, the model won't be visible in game. To fix this, right click on the model node and click "Convert triangles to triangle strips" after replacing.
 * Since F 2nd/X skin parameter files are binary, it is not possible to port them over.
 ### Replacing F 2nd/X model with DT/F/FT/F 2nd/X model
 * This is not possible yet.
 ### Replacing DT/F/FT model with FBX/DAE model
-* Make sure you rig your models to models ripped from this program. Also ensure every bone exists in the original model, or bone database.
-* Transformations are a bit weird, so it's better if your units are meters.
-* Save your .fbx/.dae from your 3D modeling software (Blender, 3DS Max or Maya, whatever), and move every texture the model uses to same directory as the .fbx/.dae file.
-* Right click on the model node you would like to replace, click *Replace*, and select your .fbx/.dae file.
-* The grid in the model viewer should help you to determine if rotation/scale looks correct. If your model appears to be rotated by 90 degrees on the Z axis, try exporting as Z-up, or Y-up.
-* If you are porting to DT, there's a high possibility your model won't have any bone movement. This is because the importer assigns BLINN shaders to materials by default, and BLINN shader in DT does not have any skinning. You could try changing the shaders in materials to SKIN or CLOTH.
+* Be sure to work with models ripped from this program. All bones must be present either in the original model or in the bone database.
+* Transformations are a bit odd so it's better if you work in meters units.
+* Save your model as either .fbx or .dae. It doesn't matter which 3D model program you saved from. 3DS Max, Maya, Blender, whatever.
+* Make sure that the textures are in the same folder as the file you saved.
+* Right click on the model file you want to replace, press *Replace*, and select the .fbx or .dae file.
+* The grid in the model viewer should help you to determine if the rotation or scale is correct. If the model appears to be rotated by 90 degrees in Z axis, try saving the model as Y-up or Z-up.
+* If you are porting to DT, there's a high possibility your model won't have any bone movement. This is because the importer assigns BLINN shader to materials by default, and BLINN shader in DT does not have any skinning. You could try changing the shader in materials to SKIN, CLOTH or HAIR.
 * You can also enable alpha in your materials by making IsAlphaEnabled property true.
 
-And obviously, after doing everything, save your changes.  
-Make sure you save in correct configuration directories to apply fixes and update the texture database.
+And of course save changes after these.  
+Make sure to save in the configuration directories so that fixes can be made and the texture database can be updated.
 
 There are a few things you should know:
-* Names and IDs of new meshes should be the same as original ones.
-    * The tool already fixes them when you replace and save your file.
-* This is required because game uses IDs to identify meshes, not their names. For example, when game wants to render Miku's body in FT, it searches for a mesh with an ID of 7. If it cannot find it, it simply does not show anything.
-* Mesh names in this case are used to locate skin parameter files. If it is missing, game gets stuck on infinite loading whenever you try to enter a PV.
+* The names and IDs of new meshes must be the same as the originals.
+    * The program already fixes them when you save the file.
+* This is because the game uses the ID and not the name to draw the mesh. For example, FT tries to find a mesh with ID 7 to draw Miku's body. If it can't find anything, nothing is drawn for the body.
+* Mesh names in this case are used to locate skin parameter files. If they are missing, game gets stuck on infinite loading when you try to enter a PV.
 ## Model viewer
 You can view models on a 3D viewport by clicking on them.
 ### Controls
@@ -123,16 +124,15 @@ You can view models on a 3D viewport by clicking on them.
 * [Modifying textures](#modifying-textures)
 * [Texture viewer](#texture-viewer)
 ## File system
-It's the same as [model file system](#file-system), so check that out.
+It's the same as [model file system](#file-system), so you may want to look at it.
 ## Ripping textures
-* Open the _tex.bin, .txd or .farc you want to rip from.
-* Expand the texture set node, from there, expand *Textures* as well.
-* Right click on the texture node you want to rip and click *Export*.
-* Save the texture as either DDS or PNG, your choice.
-* You can also batch export every texture by clicking *Export All* from texture set node's menu, but that will export DDS and PNG depending on the compression type.
+* Open the texture file with the _tex.bin or .txd extension that you want to rip. You can also open the .farc file that contains the file.
+* Right click on the texture you want to rip and press *Export*.
+* Save the texture as .png or .dds by your choice.
+* You can also batch export every texture by clicking *Export All* from texture set menu, but that will savr as .png or .dds depending on the compression type.
 ## Modifying textures
 * Right click on the texture node you want to replace and click *Replace*.
-* Select a DDS or PNG to replace with. Easy, right?
+* Select a .dds or .png to replace with. Easy, right?
 ## Texture viewer
 You can view a texture by clicking on the texture node.
 ### Controls
@@ -150,16 +150,16 @@ You can view a texture by clicking on the texture node.
 * Currently, you cannot view or modify sprites from F 2nd or X.
 
 ## Ripping sprites
-* Open the sprite .bin or .farc you would like to rip from.
+* Open the sprite file with the .bin extension that you want to rip. You can also open the .farc file that contains the file.
 * Do a right click on the sprite node, and click `Export All`
 * A save file dialog will appear, where you have to select a folder to save sprites in.
-* After doing so, every sprite will be saved as PNG in the directory.
+* After doing so, every sprite will be saved as .png in the directory.
 
 You can also rip sprite sheets from the *Texture Set* node, but would you actually like to do that?
 ## Modifying sprites
 * Open the sprite .bin or .farc you would like to modify.
 * Expand the sprite node and find the node called *Texture Set*, then expand it.
 * After doing so, you will see more nodes. These are the sprite sheets that sprites are stored in.
-* You will be modifying these sprite sheets. Find the sprite sheet you want to modify, and export is as *PNG*.
+* You will be modifying these sprite sheets. Find the sprite sheet you want to modify, and export is as .png.
 * Do your modifications to the PNG (you might want to flip it vertically before and after editing), and replace the node with the PNG you modified.
 * Save your changes. You might notice a drastic increase in file size, and that is OK.
