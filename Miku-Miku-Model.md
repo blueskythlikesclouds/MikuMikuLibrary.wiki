@@ -58,7 +58,7 @@ The fixes include:
 * Fixing of mesh IDs with object database
 * Fixing of bone IDs with bone database
 * Texture ID fixing with texture database and updating and saving of texture database
-    * Based on the previous example I gave, if you save the file in NPUB31241/rom/objset, the program will pick F's configuration, make the fixes accordingly and save new texture database NPUB31241/rom/objset/tex_db.bin
+    * Based on the previous example I gave, if you save the file in NPUB31241/rom/objset, the program will pick F's configuration, make the fixes accordingly and save new texture database to NPUB31241/rom/objset/tex_db.bin
 
 When you replace a model file with another, the program selects a configuration using the file you selected to have the correct names for the textures. 
 
