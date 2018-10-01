@@ -62,7 +62,7 @@ The fixes include:
 
 When you replace a model file with another, the program selects a configuration using the file you selected to have the correct names for the textures. 
 
-For example, if you replace a F model file with a FT model file, the program finds the correct setting using the path of the FT file and names the textures accordingly. For this reason, you need to make the configuration for FT as well.
+For example, if you replace a F model file with a FT model file, the program finds the correct configuration using the path of the FT file and names the textures accordingly. For this reason, you need to make the configuration for FT as well.
 
 In short, make configurations for all the games you have and perform your tasks in the folders you set up for configurations.
 
