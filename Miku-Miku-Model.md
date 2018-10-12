@@ -84,7 +84,17 @@ If you want everything to work properly, please remember to make the configurati
 
 ### Replacing DT/F/FT model with DT/F/FT model
 * Right click on the model you want to replace and press *Replace*. Select the file with the _obj.bin extension and make sure that the corresponding _tex.bin file is in the same directory.
-* If you are porting from FT/DT to F, the model will have incorrect shading. To fix this, right click on the model and press "Set all shaders to BLINN" after replacing the model. It doesn't look exactly right, but still looks better.
+* If you are porting from FT/DT to F, the model will have incorrect shading. To fix this, you can do two things:
+    1. Right click on the model and press "Set all shaders to BLINN" after replacing the model. It doesn't look exactly right, but still looks better.
+    2. Replace normal maps with toon curve maps. The game mistakes normal maps to toon curve maps, hence why it does incorrect shading.
+        * Toon curve maps are used by every character model in F, logically. You can use these.
+        * You could also tweak specular maps and shininess value in materials to get more pleasant results.
+        * If you have no idea what normal or toon curve maps are:
+            * A normal map gives a model details that it normally doesn't have. These maps look mostly purple and blue, and goes completely unused by F.
+            * A toon curve map controls the toon shading. They are very small textures which consist of black and white colors.
+* If you are porting from FT to DT/F, the bones of the model may explode due to shader limitations. This usually happens in hair models, like Miku's default hair. Worry not, there is a way to fix it:
+    * After replacing the model, export it as .dae.
+    * Replace the .dae back to the model.
 * You should also transfer skin parameter files. They are used for physics bones and are usually named as *ext_skp_meshNameHere.txt*. You can find them in *rom/skin_param* folder.
 ### Replacing DT/F/FT model with F 2nd/X model
 * Right click on the model you want to replace and press *Replace*. Select the file with the .osd extension and make sure that the corresponding .txd and .txi files are in the same directory.
