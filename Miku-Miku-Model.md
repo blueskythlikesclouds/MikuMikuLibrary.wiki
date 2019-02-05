@@ -1,9 +1,12 @@
 This tool can be used to modify models, textures and sprites from almost all Project DIVA games. Some games which share the same file formats should also technically work. (such as Virtua Fighter 5, or Miracle Girls Festival)
 
+NOTE: Motion info in this page is still a WIP.
+
 # Features
 * [Working with models](#working-with-models)
 * [Working with textures](#working-with-textures)
 * [Working with sprites](#working-with-sprites)
+* [Working with motions](#working-with-motions)
 
 # Requirements
 * .NET Framework 4.7.1
@@ -27,7 +30,6 @@ They are stored in .farc files, which are named like this:
 * Files ending with *itm* contain character modules or accessories.
     * For example, *mikitm.farc* contains Miku's modules meanwhile *cmnitm.farc* contains certain accessories.
     * Models are stored in their own .farc files instead of big ones in FT, F 2nd and X. eg. mikitm000.farc, mikitm001.farc
-    * In DT, Miku's .farc files are extremely big, almost 1 GB when they are decompressed, and you may not be able to open them if you do not have enough memory. In this case, you must extract the files with a separate program such as FarcPack.
 * Files starting with *stg* contain stage models. 
     * For example, stgpv600.farc from F contains Cat Food's stage models.
     * It's not recommended to work with stages at the moment. However, edit mode stages and X stages are fine.
@@ -68,9 +70,7 @@ In short, make configurations for all the games you have and perform your tasks 
 
 It isn't mandatory for files to be in exact config directory. Based on the previous example I gave, if it is in NPUB31241/rom/objset/new_files, the tool will still be able to pick the correct configuration. As long as your files are in the root directory or in a subdirectory, it is going to work as expected.
 
-If you want to restore your old database files, Miku Miku Model does backup of them in a Backups directory, found where the executable is.
-
-If your configuration .xml somehow gets corrupted (MikuMikuModel.xml), Miku Miku Model also makes a backup of it.
+If you wanted to restore your old database files, they are copied to Resources/Configurations/Configuration name/Sources folder upon loading. You can use these to restore them.
 
 ## Ripping models
 * Open the model file with the _obj.bin or .osd extension that you want to rip. You can also open the .farc file that contains the file.
@@ -174,3 +174,31 @@ You can also rip sprite sheets from the *Texture Set* node, but would you actual
 * You will be modifying these sprite sheets. Find the sprite sheet you want to modify, and export is as .png.
 * Do your modifications to the PNG (you might want to flip it vertically before and after editing), and replace the node with the PNG you modified.
 * Save your changes. You might notice a drastic increase in file size, and that is OK.
+
+# Working with motions
+* [File system](#file-system-3)
+* [Configurations](#configurations-1)
+* [Modifying motions](#modifying-motions)
+
+## File system
+Motion files are stored in:
+* rom/rob folder in DT/F/FT
+* rom/rob.psarc file in F Vita
+* rom/data.psarc file in F 2nd/X
+
+They are stored in .farc files which have the mot_ prefix.
+
+The way motions are stored in F 2nd/X are different. In DT/F/FT, motion files can hold more than one motion, whereas F 2nd/X can contain only one.
+
+## Configurations
+Just like models, you need to set configurations to work with motions as well.
+
+You need to set two files:
+* Bone database, which contains info about the skeletal structure of each character module. It is required to accurately parse motion files.
+    * You are looking for bone_data.bin/bone_data.bon file, which is stored in rom folder or data.psarc file.
+* Motion database, which contains info about every motion file and list of bone names which motion files make use of. It is required to acquire bone names when parsing a motion.
+    * You are looking for mot_db.farc/mot_db.bin file, which is stored in rom/rob folder.
+        * This file does not exist in F 2nd/X, hence why you don't need to set it for them.
+
+## Modifying motions
+* TODO
