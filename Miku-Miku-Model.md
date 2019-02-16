@@ -3,25 +3,25 @@ This program opens models, textures, motions and sprites from all Hatsune Miku: 
 Games that use the same game engine such as Virtua Fighter 5 and Miracle Girls Festival are also supported.
 
 # Content
-* Requirements
-* Configurations
-* Models
-    * File system
-    * Ripping models
-    * Modifying models
-    * Model viewer
-* Textures
-    * File system
-    * Ripping textures
-    * Modifying textures
-    * Texture viewer
-* Motions
-    * File system
-    * Porting motions
-* Sprites
-    * File system
-    * Ripping sprites
-    * Modifying sprites
+* [Requirements](#requirements)
+* [Configurations](#configurations)
+* [Models](#models)
+    * [File system](#file-system)
+    * [Ripping models](#ripping-models)
+    * [Modifying models](#modifying-models)
+    * [Model viewer](#model-viewer)
+* [Textures](#textures)
+    * [File system](#file-system-1)
+    * [Ripping textures](#ripping-textures)
+    * [Modifying textures](#modifying-textures)
+    * [Texture viewer](#texture-viewer)
+* [Motions](#motions)
+    * [File system](#file-system-2)
+    * [Porting motions](#porting-motions)
+* [Sprites](#sprites)
+    * [File system](#file-system-3)
+    * [Ripping sprites](#ripping-sprites)
+    * [Modifying sprites](#modifying-sprites)
 
 # Requirements
 * .NET Framework 4.7.1
@@ -162,9 +162,9 @@ When you click on a texture, the texture is displayed in the viewer in the progr
 # Motions
 ## File system
 Motion files are divided into two types:
-    * .bin files with multiple motions
+    * **bin** files with multiple motions
         * Only available in DT, F and FT.
-    * .mot files with only one motion
+    * **mot** files with only one motion
         * Only available in F 2nd and X.
         
 The location of the motion files depends on the game:
