@@ -30,7 +30,7 @@ Games that use the same game engine such as Virtua Fighter 5 and Miracle Girls F
 
 # Configurations
 Before using this program, you need to make configuration for each game to achieve the desired type of results.
-* If the model files are opened without configuration, texture names will not have their real names.
+* If the model files are opened without configuration, texture names will not have their correct names.
 * If motion files are opened without configuration, key collections are listed directly because they cannot be grouped by bones.
     * For this reason, you cannot port motion files from game to game without configuration.
 * Sprite files do not require any configuration.
@@ -58,7 +58,7 @@ Each configuration asks for 4 files:
     * The name of the file is mostly **mot_db** with the extension **bin** or **farc**. If it is in a DLC, it has a prefix **mdata_**.
     * The file is located in the **rom\rob** folder.
 
-F 2nd and X contain only the bone database due to major changes to their databases. That's why the only database you need to configure for these games is the bone database.
+F 2nd and X contain only the bone database due to major changes to their database systems. That's why the only database you need to configure for these games is the bone database.
 
 When a file is opened, the program finds the configuration that should be used by comparing the paths of configurations with the path of the opened file. If the file is located in any database folder or subfolder of the compared configuration, that configuration is used.
 
