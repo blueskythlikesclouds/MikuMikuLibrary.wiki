@@ -30,7 +30,7 @@ Games that use the same game engine such as Virtua Fighter 5 and Miracle Girls F
 
 # Configurations
 Before using this program, you need to make configuration for each game to achieve the desired type of results.
-* If the model files are opened without configuration, texture names will not have their correct names.
+* If the model files are opened without configuration, texture names will not have their real names.
 * If motion files are opened without configuration, key collections are listed directly because they cannot be grouped by bones.
     * For this reason, you cannot port motion files from game to game without configuration.
 * Sprite files do not require any configuration.
@@ -58,7 +58,7 @@ Each configuration asks for 4 files:
     * The name of the file is mostly **mot_db** with the extension **bin** or **farc**. If it is in a DLC, it has a prefix **mdata_**.
     * The file is located in the **rom\rob** folder.
 
-F 2nd and X contain only the bone database due to major changes to their database systems. That's why the only database you need to configure for these games is the bone database.
+F 2nd and X contain only the bone database due to major changes to their databases. That's why the only database you need to configure for these games is the bone database.
 
 When a file is opened, the program finds the configuration that should be used by comparing the paths of configurations with the path of the opened file. If the file is located in any database folder or subfolder of the compared configuration, that configuration is used.
 
@@ -108,7 +108,7 @@ Model files are contained within .farc files that can be named this way:
         * If you want to get better results, you can edit the **shininess** value or **specular** texture of materials.
         * If you don't know what a **normal** texture or **toon curve** texture is meant to be:
             * **Normal** textures give models details that they don't normally have. These textures that are mostly blue and purple are not used by F.
-            * **Toon curve** textures are very small textures consisting of black and white colora. They control the toon shading.
+            * **Toon curve** textures are very small textures consisting of black and white colors. They control the toon shading.
 * If you are porting from FT to F or DT, the bones of the model may explode. To fix:
     * Save the model as **dae**.
     * Replace the model back with the **dae** file you saved.
@@ -126,7 +126,7 @@ Model files are contained within .farc files that can be named this way:
 * Right-click the model you want to replace and select **Replace**.
 * Select the file you saved.
 * The grid in the model viewer should help you to determine if the model is imported correctly. If the model is rotated, try saving it as Y-up or Z-up from your 3D program.
-* If you are porting to DT, the bones will not move. This is because the model loader puts **BLINN** shader in each material and **BLINN** does not move the bones in DT. You can try changing the shader of the materials to HAIR, SKIN, CLOTH or ITEM.
+* If you are porting to DT, the bones will not move. This is because the model importer puts **BLINN** shader in each material and **BLINN** does not move the bones in DT. You can try changing the shader of the materials to HAIR, SKIN, CLOTH or ITEM.
 
 ## Model viewer
 When you click a model, the model is displayed in the 3D viewer in the program.
@@ -143,7 +143,7 @@ When you click a model, the model is displayed in the 3D viewer in the program.
 ## File system
 It's the same as model file system.
 ## Ripping textures
-* Open the file **bin** or **txd** with the texture you want to rip. You can also open the .farc file that you found.
+* Open the file **bin** or **txd** with the texture you want to rip. You can also open the .farc file that contains the file.
 * Right click on the texture you want to rip and select **Export**.
 * Save the file as .dds or .png.
 * If you want to rip each texture at the same time:
@@ -178,7 +178,7 @@ Motion files are located in the .farc files that start with the **mot_** prefix.
 Before you can port F 2nd or X motion files to other games, you need to combine the divided ones into a single file.
 
 * The program has a menu called **Tools**. Select **Combine divided .mot files into one**.
-* The .mot file you need to select is the root one of the divided motion files. The split files include the suffix **_div_##.not** but the root one does not.
+* The .mot file you need to select is the root one of the divided motion files. The split files include the suffix **\_div\_##.not** but the root one does not.
 * You can save the combined file after selecting the root file.
 
 IMPORTANT NOTE: Remember to do this in the folders where the configuration is made.
