@@ -1,204 +1,218 @@
-This tool can be used to modify models, textures and sprites from almost all Project DIVA games. Some games which share the same file formats should also technically work. (such as Virtua Fighter 5, or Miracle Girls Festival)
+This program opens models, textures, motions and sprites from all Hatsune Miku: Project DIVA games excluding PSP.
 
-NOTE: Motion info in this page is still a WIP.
+Games that use the same game engine such as Virtua Fighter 5 and Miracle Girls Festival are also supported.
 
-# Features
-* [Working with models](#working-with-models)
-* [Working with textures](#working-with-textures)
-* [Working with sprites](#working-with-sprites)
-* [Working with motions](#working-with-motions)
+# Content
+* Requirements
+* Configurations
+* Models
+    * File system
+    * Ripping models
+    * Modifying models
+    * Model viewer
+* Textures
+    * File system
+    * Ripping textures
+    * Modifying textures
+    * Texture viewer
+* Motions
+    * File system
+    * Porting motions
+* Sprites
+    * File system
+    * Ripping sprites
+    * Modifying sprites
 
 # Requirements
 * .NET Framework 4.7.1
-* A graphics card that supports at least OpenGL 3.3, for the model viewer.
-    * If your graphics card is NVIDIA or AMD, you don't have anything to worry about. If not, nothing appears in the model viewer or the program crashes directly, but that doesn't mean it won't work for you.
+    * If you don't use Windows, you can try using Wine or Mono.
+* A graphics card that supports at least OpenGL 3.3.
 
-# Working with models
-* [File system](#file-system)
-* [Configurations](#configurations)
-* [Ripping models](#ripping-models)
-* [Modifying models](#modifying-models)
-* [Model viewer](#model-viewer)
+# Configurations
+Before using this program, you need to make configuration for each game to achieve the desired type of results.
+* If the model files are opened without configuration, texture names will not have their real names.
+* If motion files are opened without configuration, key collections are listed directly because they cannot be grouped by bones.
+    * For this reason, you cannot port motion files from game to game without configuration.
+* Sprite files do not require any configuration.
 
+Each configuration asks for 4 files:
+* Object database
+    * Object database contains information related to each model in the game.
+    * Used to correct mesh IDs when you save a file.
+    * The name of the file is mostly "obj_db.bin", but if it exists in a DLC, it contains the "mdata_" prefix.
+    * The file is located in the folder "rom\objset".
+* Texture database
+    * Texture database contains the name and id of each texture in the game.
+    * When you save a model file, it will be updated with new textures if there is a texture not already found in the game.
+    * The name of the file is mostly "tex_db.bin", but if it exists in a DLC, it also contains the "mdata_" prefix.
+    * The file is located in the folder "rom\objset".
+* Bone database
+    * Bone database contains information about the skeletal structure of each character in the game.
+    * Used to correct bone IDs when you save a model file.
+    * It is mandatory to have this database to open motion files properly and port them from game to game.
+    * The name of the file is mostly "bone_data" with "bin" or "bon" extension.
+    * The file is located in the "rom" folder.
+* Motion database
+    * Motion database contains information about every motion in the game.
+    * It is mandatory to have this database to open motion files properly and port them from game to game.
+    * The name of the file is mostly "mot_db" with the extension "bin" or "farc". If it is in a DLC, it has a prefix "mdata_".
+    * The file is located in the "rom\rob" folder.
+
+"F 2nd" and "X" contain only the bone database due to major changes to their databases. That's why the only database you need to configure for these games is the bone database.
+
+When a file is opened, the program finds the configuration that should be used by comparing the paths of configurations with the path of the opened file. If the file is located in any database folder or subfolder of the compared configuration, that configuration is used.
+
+For example, if you made a configuration in the folder "NPUB31241\rom\objset" for F and opened a file there, the program would select the F configuration.
+
+The same applies when saving, replacing, and importing files.
+
+For example, if you are replacing an F model with any FT model, configure for both F and FT so that FT can have the correct texture names and the textures can be added to F's texture database.
+
+For the files to be saved properly, you must save the files in a folder of the configuration of the game you want. The above mentioned fixes are applied before saving.
+
+# Models
 ## File system
-Model files are stored in:
-* *rom/objset* folder in DT/F/FT
-* *rom/objset.psarc* file in F Vita
-* *rom/data.psarc* file in F 2nd and X
+The location of the model files depends on the game:
+* DT, F and FT store files in the "rom\objset" folder.
+* F Vita stores files in the "rom\objset.psarc" file.
+* F 2nd and X store files in the "rom\data.psarc" file.
 
-They are stored in .farc files, which are named like this:
-* Files ending with *itm* contain character modules or accessories.
-    * For example, *mikitm.farc* contains Miku's modules meanwhile *cmnitm.farc* contains certain accessories.
-    * Models are stored in their own .farc files instead of big ones in FT, F 2nd and X. eg. mikitm000.farc, mikitm001.farc
-* Files starting with *stg* contain stage models. 
-    * For example, stgpv600.farc from F contains Cat Food's stage models.
-    * It's not recommended to work with stages at the moment. However, edit mode stages and X stages are fine.
-
-## Configurations
-Before you work with models, you need to make configurations for each game to get correct results.
-
-However you do not need to do this for F 2nd and X.
-
-You can make your configurations from the *Configurations* menu.
-
-There are three files you must set:
-* Object database, which contains info about models and their meshes. It is used to fix ID of meshes when you save a new file, which is required to make meshes appear in game.
-    * The name of the file you are looking for is *obj_db.bin* and it is located in the *rom/objset* folder.
-* Texture database, which contains the ID and name of textures. It is used to give correct names to textures when you open a new file. When you save a new file, it is updated with the ID and name of new textures.
-    * The name of the file you are looking for is *tex_db.bin* and it is located in the *rom/objset* folder.
-* Bone database, which contains the skeletal and bone information of each character. It is used to fix the ID of bones when you save a new file, which is required for skinning to appear correctly.
-    * The name of the file you are looking for is *bone_data.bin* and it is located in the *rom* folder.
-
-When you open a file, the program tries to find the correct configuration by comparing the path of the file and the object database path of the configurations.
-
-Let's say you made a F configuration in NPUB31241/rom/objset folder.
-If you open a file in that folder, the tool will select the F configuration and name the textures accordingly.
-
-When you save a new file, you need to save the file in the configuration directories so that the program will fix the saved file and update the texture database. 
-
-The fixes include:
-* Fixing of mesh IDs with object database
-* Fixing of bone IDs with bone database
-* Texture ID fixing with texture database and updating and saving of texture database
-    * Based on the previous example I gave, if you save the file in NPUB31241/rom/objset, the program will pick F's configuration, make the fixes accordingly and save new texture database to NPUB31241/rom/objset/tex_db.bin
-
-When you replace a model file with another, the program selects a configuration using the file you selected to have the correct names for the textures. 
-
-For example, if you replace a F model file with a FT model file, the program finds the correct configuration using the path of the FT file and names the textures accordingly. For this reason, you need to make the configuration for FT as well.
-
-In short, make configurations for all the games you have and perform your tasks in the folders you set up for configurations.
-
-It isn't mandatory for files to be in exact config directory. Based on the previous example I gave, if it is in NPUB31241/rom/objset/new_files, the tool will still be able to pick the correct configuration. As long as your files are in the root directory or in a subdirectory, it is going to work as expected.
-
-If you wanted to restore your old database files, they are copied to Resources/Configurations/Configuration name/Sources folder upon loading. You can use these to restore them.
+Model files are contained within .farc files that can be named this way:
+* Files that have a suffix of "itm" contain either character models or accessory models.
+    * For example, while "mikitm.farc" contains Miku's models, "cmnitm.farc" contains various accessories.
+    * Model files are located in their own small .farc files instead of being contained in large .farc files in F 2nd, X and FT. For example mikitm001, mikitm002, etc.
+* Files containing the "stg" prefix contain stage models.
+    * For example, the "stgpv600.farc" file in F contains the stage model of Cat Food.
+    * Due to the way the textures are stored, the stage models will not be shown or ripped with the textures. This is a situation that needs to be supported.
+        * This does not apply to edit stages or X stages.
 
 ## Ripping models
-* Open the model file with the _obj.bin or .osd extension that you want to rip. You can also open the .farc file that contains the file.
-* Right click on the model and press *Export*.
-* Save the model as .dae.
-    * Do not save as .fbx or .obj because it gives unwanted results.
-* The textures will also be saved as .dds or .png in the same folder, depending on the compression type.
+* Open the model file with the extension "bin" or "osd". You can also open the .farc file that contains the file.
+* If the file extension is "bin":
+    * Make sure that the file "_tex.bin" is included with the file.
+* If the file extension is "osd":
+    * Make sure that the "txd" and "txi" files are included with the file.
+* Right-click on the model and select "Export".
+* Save the file as "dae".
+    * Do not save as "fbx" or "obj" or it will explode on your face.
+* Textures will also be saved as "dds" or "png" depending on the compression type in the same folder.
 
 ## Modifying models
-If you want everything to work properly, please remember to make the configurations.
+### Replacing DT/F/FT model file with DT/F/FT model file
+* Right-click on the model you want to replace and select "Replace".
+* Select the model file with the extension "bin" and make sure that the file "_tex.bin" is in the same folder. You can also select the .farc file that contains the file.
+* If you are porting from DT/FT to F, the model will have wrong lighting in the game. You can do two things to fix it:
+    1. Right-click on the model and select "Rename all shaders to ..." and name all shaders "BLINN". It won't still look as good, but better than before.
+    2. Replace "normal" textures with "toon curve" textures. The reason the model looks wrong is that the game confuses the "normal" textures to a "toon curve" texture.
+        * Each character in F contains a "toon curve" texture. You can use them.
+        * If you want to get better results, you can edit the "shininess" value or "specular" texture of materials.
+        * If you don't know what a "normal" texture or "toon curve" texture is meant to be:
+            * "Normal" textures give models details that they don't normally have. These textures that are mostly blue and purple are not used by F.
+            * "Toon curve" textures are very small textures consisting of black and white colora. They control the toon shading.
+* If you are porting from FT to F or DT, the bones of the model may explode. To fix:
+    * Save the model as "dae".
+    * Replace the model back with the "dae" file you saved.
+* You must also transfer skin parameter files over. They are used for real-time physical bones and are called "ext_skp_mesh_name.txt". You can find these files in the "rom\skin_param" folder.
+### Replacing DT/F/FT model file with F 2nd/X model file
+* Right-click on the model you want to replace and select "Replace".
+* Select the file with the extension "osd" and make sure that "txd" and "txi" are in the same folder. You can also select the .farc file that contains the file.
+* If you port to FT, the model will not appear in the game. To fix, right-click on the model and select "Convert triangles to triangle strips".
+* Because skin parameter files are binary, they cannot be transferred over.
+### Replacing DT/F/FT model file with FBX/DAE model file
+* Be sure to work with models ripped from this program.
+* All bones in the model you are going to import must be either in the original model or in the bone database.
+* Save your model as FBX or DAE. It doesn't matter what program it is saved from.
+* Make sure the textures are in the same folder as the model you saved.
+* Right-click the model you want to replace and select "Replace".
+* Select the file you saved.
+* The grid in the model viewer should help you to determine if the model is imported correctly. If the model is rotated, try saving it as Y-up or Z-up from your 3D program.
+* If you are porting to DT, the bones will not move. This is because the model loader puts "BLINN" shader in each material and "BLINN" does not move the bones in DT. You can try changing the shader of the materials to HAIR, SKIN, CLOTH or ITEM.
 
-### Replacing DT/F/FT model with DT/F/FT model
-* Right click on the model you want to replace and press *Replace*. Select the file with the _obj.bin extension and make sure that the corresponding _tex.bin file is in the same directory.
-* If you are porting from FT/DT to F, the model will have incorrect shading. To fix this, you can do two things:
-    1. Right click on the model and press "Set all shaders to BLINN" after replacing the model. It doesn't look exactly right, but still looks better.
-    2. Replace normal maps with toon curve maps. The game mistakes normal maps to toon curve maps, hence why it does incorrect shading.
-        * Toon curve maps are used by every character model in F, logically. You can use these.
-        * You could also tweak specular maps and shininess value in materials to get more pleasant results.
-        * If you have no idea what normal or toon curve maps are:
-            * A normal map gives a model details that it normally doesn't have. These maps look mostly purple and blue, and goes completely unused by F.
-            * A toon curve map controls the toon shading. They are very small textures which consist of black and white colors.
-* If you are porting from FT to DT/F, the bones of the model may explode due to shader limitations. This usually happens in hair models, like Miku's default hair. Worry not, there is a way to fix it:
-    * After replacing the model, export it as .dae.
-    * Replace the .dae back to the model.
-* You should also transfer skin parameter files. They are used for physics bones and are usually named as *ext_skp_meshNameHere.txt*. You can find them in *rom/skin_param* folder.
-### Replacing DT/F/FT model with F 2nd/X model
-* Right click on the model you want to replace and press *Replace*. Select the file with the .osd extension and make sure that the corresponding .txd and .txi files are in the same directory.
-* If you are porting to FT, the model won't be visible in game. To fix this, right click on the model node and click "Convert triangles to triangle strips" after replacing.
-* Since F 2nd/X skin parameter files are binary, it is not possible to port them over.
-### Replacing F 2nd/X model with DT/F/FT/F 2nd/X model
-* This is not possible yet.
-### Replacing DT/F/FT model with FBX/DAE model
-* Be sure to work with models ripped from this program. All bones must be present either in the original model or in the bone database.
-* Transformations are a bit odd so it's better if you work in meters units.
-* Save your model as either .fbx or .dae. It doesn't matter which 3D model program you saved from. 3DS Max, Maya, Blender, whatever.
-* Make sure that the textures are in the same folder as the file you saved.
-* Right click on the model file you want to replace, press *Replace*, and select the .fbx or .dae file.
-* The grid in the model viewer should help you to determine if the rotation or scale is correct. If the model appears to be rotated by 90 degrees in Z axis, try saving the model as Y-up or Z-up.
-* If you are porting to DT, there's a high possibility your model won't have any bone movement. This is because the importer assigns BLINN shader to materials by default, and BLINN shader in DT does not have any skinning. You could try changing the shader in materials to SKIN, CLOTH or HAIR.
-* You can also enable alpha in your materials by making IsAlphaEnabled property true.
-
-And of course save changes after these.  
-Make sure to save in the configuration directories so that fixes can be made and the texture database can be updated.
-
-There are a few things you should know:
-* The names and IDs of new meshes must be the same as the originals.
-    * The program already fixes them when you save the file.
-* This is because the game uses the ID and not the name to draw the mesh. For example, FT tries to find a mesh with ID 7 to draw Miku's body. If it can't find anything, nothing is drawn for the body.
-* Mesh names in this case are used to locate skin parameter files. If they are missing, game gets stuck on infinite loading when you try to enter a PV.
 ## Model viewer
-You can view models on a 3D viewport by clicking on them.
-### Controls
-* WASD and left mouse button: Move the camera.
-* Mouse wheel: Zoom the camera.
-* Right mouse button: Rotate the camera.
-* Shift: Move or zoom faster while doing so.
-* Ctrl: Move or zoom slower while doing so. Not recommended to be used with WASD.
+When you click a model, the model is displayed in the 3D viewer in the program.
 
-# Working with textures
-* [File system](#file-system-1)
-* [Ripping textures](#ripping-textures)
-* [Modifying textures](#modifying-textures)
-* [Texture viewer](#texture-viewer)
+### Controls
+* WASD and left mouse button: Move camera
+* Mouse wheel: Zoom in or out
+* Right mouse button: Rotate camera
+* Shift: Move the camera faster
+* Control: Move the camera more slowly
+    * Do not press the S button when using with WASD.
+
+# Textures
 ## File system
-It's the same as [model file system](#file-system), so you may want to look at it.
+It's the same as model file system.
 ## Ripping textures
-* Open the texture file with the _tex.bin or .txd extension that you want to rip. You can also open the .farc file that contains the file.
-* Right click on the texture you want to rip and press *Export*.
-* Save the texture as .png or .dds by your choice.
-* You can also batch export every texture by clicking *Export All* from texture set menu, but that will save as .png or .dds depending on the compression type.
+* Open the file "bin" or "txd" with the texture you want to rip. You can also open the .farc file that you found.
+* Right click on the texture you want to rip and select "Export".
+* Save the file as .dds or .png.
+* If you want to rip each texture at the same time:
+    * Right-click on the texture set file and select "Export All".
+    * Select a folder to save all textures.
 ## Modifying textures
-* Right click on the texture node you want to replace and click *Replace*.
-* Select a .dds or .png to replace with. Easy, right?
+* Right-click the texture you want to replace and select "Replace".
+* Select a file with the .dds or .png extension.
 ## Texture viewer
-You can view a texture by clicking on the texture node.
-### Controls
-* Press the left or right arrow keys to swap between mipmaps.
-* Press the up or down arrow keys to swap between cubemap sides, if they exist, that is.
+When you click on a texture, the texture is displayed in the viewer in the program.
 
-# Working with sprites
-* [File system](#file-system-2)
-* [Ripping sprites](#ripping-sprites)
-* [Modifying sprites](#modifying-sprites)
+### Controls
+* Left and right arrow keys: Switch between sub-textures
+* Upper and lower arrow keys: Switch between cube map sides
+
+# Motions
 ## File system
-* You can find sprites in *rom/2d* folder, or in *rom/2d.psarc* file if you are working with Vita. 
-    * Sprites are stored in .farc files, named as such: *spr_anything_here.farc*
-* No configuration is required for working with sprites.
-* Currently, you cannot view or modify sprites from F 2nd or X.
+Motion files are divided into two types:
+    * .bin files with multiple motions
+        * Only available in DT, F and FT.
+    * .mot files with only one motion
+        * Only available in F 2nd and X.
+        
+The location of the motion files depends on the game:
+* DT, F and FT store files in the "rom\rob" folder.
+* F Vita stores files in the "rom\rob.psarc" file.
+* F 2nd and X store files in the "rom\data.psarc" file.
+
+Motion files are located in the .farc files that start with the "mot_" prefix.
+
+## F 2nd and X motion combine tool
+Before you can port F 2nd or X motion files to other games, you need to combine the divided ones into a single file.
+
+* The program has a menu called "Tools". Select "Combine divided .mot files into one".
+* The .mot file you need to select is the root one of the divided motion files. The split files include the suffix "_div_##.not" but the root one does not.
+* You can save the combined file after selecting the root file.
+
+IMPORTANT NOTE: Remember to do this in the folders where the configuration is made.
+
+## Porting motions
+1. First way: Open a file and replace it with another
+    * Open the motion file you want to replace. You can also open the .farc file that contains the file.
+    * If you are changing the main motion set file:
+        * Right-click the motion file and select "Replace".
+        * Select a .bin or .mot file.
+    * If you want to change a motion in the file:
+        * Right-click the motion you want to replace and select "Replace".
+        * Select a .mot file.
+2. Second way: Open the file and save it in the folder where the configuration is made
+    * Open the motion file you want to port. You can also open the .farc file that contains the file.
+    * Save the file you opened in one of the configuration folders of the game you are porting to.
+
+# Sprites
+## File system
+The location of the sprite files depends on the game:
+* DT, F and FT store files in the "rom\2d" folder.
+* F Vita stores files in the "rom\2d.psarc" file.
+* F 2nd and X store files in the "rom\data.psarc" file.
+
+Sprite files are located in .farc files that start with the "spr_" prefix.
 
 ## Ripping sprites
-* Open the sprite file with the .bin extension that you want to rip. You can also open the .farc file that contains the file.
-* Do a right click on the sprite node, and click *Export All*
-* A save file dialog will appear, where you have to select a folder to save sprites in.
-* After doing so, every sprite will be saved as .png in the directory.
-
-You can also rip sprite sheets from the *Texture Set* node, but would you actually like to do that?
+* Open the .bin or .spr file that you want to rip. You can also open the .farc file that contains the file.
+* Right click on sprite set file and select "Export All".
+* Select a folder to save all sprites.
 ## Modifying sprites
-* Open the sprite .bin or .farc you would like to modify.
-* Expand the sprite node and find the node called *Texture Set*, then expand it.
-* After doing so, you will see more nodes. These are the sprite sheets that sprites are stored in.
-* You will be modifying these sprite sheets. Find the sprite sheet you want to modify, and export is as .png.
-* Do your modifications to the PNG (you might want to flip it vertically before and after editing), and replace the node with the PNG you modified.
-* Save your changes. You might notice a drastic increase in file size, and that is OK.
-
-# Working with motions
-* [File system](#file-system-3)
-* [Configurations](#configurations-1)
-* [Modifying motions](#modifying-motions)
-
-## File system
-Motion files are stored in:
-* rom/rob folder in DT/F/FT
-* rom/rob.psarc file in F Vita
-* rom/data.psarc file in F 2nd/X
-
-They are stored in .farc files which have the mot_ prefix.
-
-The way motions are stored in F 2nd/X are different. In DT/F/FT, motion files can hold more than one motion, whereas F 2nd/X can contain only one.
-
-## Configurations
-Just like models, you need to set configurations to work with motions as well.
-
-You need to set two files:
-* Bone database, which contains info about the skeletal structure of each character module. It is required to accurately parse motion files.
-    * You are looking for bone_data.bin/bone_data.bon file, which is stored in rom folder or data.psarc file.
-* Motion database, which contains info about every motion file and list of bone names which motion files make use of. It is required to acquire bone names when parsing a motion.
-    * You are looking for mot_db.farc/mot_db.bin file, which is stored in rom/rob folder.
-        * This file does not exist in F 2nd/X, hence why you don't need to set it for them.
-
-## Modifying motions
-* TODO
+* Open the .bin or .spr file that you want to modify. You can also open the .farc file that contains the file.
+* What we are going to modify here is the sprite sheets and they are located under the Texture Set node.
+* Export the sprite sheet as .png where the sprite you want to modify is located.
+* You should invert it when modifying, but don't forget to invert it again before putting it back into the file.
+* After the changes, replace the sprite sheet with the .png you edited.
+* There may be a drastic increase in file size after saving, but that is nothing to worry about.
