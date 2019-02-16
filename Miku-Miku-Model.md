@@ -162,11 +162,9 @@ When you click on a texture, the texture is displayed in the viewer in the progr
 # Motions
 ## File system
 Motion files are divided into two types:
-    * **bin** files with multiple motions
-        * Only available in DT, F and FT.
-    * **mot** files with only one motion
-        * Only available in F 2nd and X.
-        
+* .bin files with multiple motions which are only available in DT, F and FT.
+* .mot files with only one motion which are only available in F 2nd and X.
+
 The location of the motion files depends on the game:
 * DT, F and FT store files in the **rom\rob** folder.
 * F Vita stores files in the **rom\rob.psarc** file.
