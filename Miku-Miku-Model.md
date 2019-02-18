@@ -59,7 +59,7 @@ Each configuration requires 4 files:
   - The name of the file is usually **mot\_db** with the extension **bin** or **farc**. If it is in a DLC, it has a prefix of **mdata\_**.
   - The file is in the **rom\rob** folder.
 
-F 2nd and X contain only the bone database due to major changes to their databases. That's why the only database you need to configure these games is the bone database.
+F 2nd and X contain only the bone database due to major changes to their databases. That's why the only database you need to configure for these games is the bone database.
 
 When a file is opened, the program finds the configuration that should be used by comparing the paths of configurations with the path of the opened file. If the file is in any database folder or subfolder of the compared configuration, that configuration is used.
 
