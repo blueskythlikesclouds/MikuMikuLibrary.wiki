@@ -25,7 +25,7 @@ Games that use the same game engine such as Virtua Fighter 5 and Miracle Girls F
   - [Modifying sprites](#modifying-sprites)
 
 # Requirements
-- .NET Framework 4.7.1
+- .NET Framework 4.7.2
   - If you don't use Windows, you can try using Wine or Mono.
 - A graphics card that supports at least OpenGL 3.3.
 
