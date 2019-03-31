@@ -40,12 +40,12 @@ Each configuration requires 4 files:
 - Object database
   - The object database contains information related to each model and the subsequent meshes in the game.
   - Required to correct mesh IDs when you save a file.
-  - The name of the file is mostly **obj\_db.bin** , but if it exists in a DLC (in the case of Future Tone), it contains the **mdata\_** prefix.
+  - The name of the file is mostly **obj\_db.bin**, but if it exists in a DLC (in the case of Future Tone), it contains the **mdata\_** prefix.
   - The file is in the folder **rom\objset**.
 - Texture database
   - Texture database contains the name and id of each texture in the game.
   - When you save a model file, it will be updated with new textures if there is a texture not already found in the game.
-  - The name of the file is mostly **tex\_db.bin** , but if it exists in a DLC, it also contains the **mdata\_** prefix.
+  - The name of the file is mostly **tex\_db.bin**, but if it exists in a DLC, it also contains the **mdata\_** prefix.
   - The file is in the folder **rom\objset**.
 - Bone database
   - The bone database contains information about the skeletal structure of each character in the game.
@@ -129,7 +129,7 @@ Model files are contained within .farc files that can be named this way:
 - Right-click the model you want to replace and select **Replace**.
 - Select the file you saved.
 - The grid in the model viewer should help you to determine if the model is imported correctly. If the model is rotated, try saving it as Y-up or Z-up from your 3D program.
-- If you are porting to DT, the bones will not move. This is because the model importer uses the **BLINN** shader in each material and **BLINN** does not move the bones in DT. You can try changing the shader of the materials to **HAIR** , **SKIN** , **CLOTH** , or **ITEM**.
+- If you are porting to DT, the bones will not move. This is because the model importer uses the **BLINN** shader in each material and **BLINN** does not move the bones in DT. You can try changing the shader of the materials to **HAIR**, **SKIN**, **CLOTH**, or **ITEM**.
 
 ## **Model viewer**
 When you click a model, the model is displayed in the 3D viewer in the program.
