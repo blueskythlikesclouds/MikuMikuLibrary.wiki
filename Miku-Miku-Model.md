@@ -98,6 +98,8 @@ Model files are contained within .farc files that can be named this way:
   - Do not save as **fbx** or **obj** – the _assimp_ library does not export correctly in these file formats, this could be resolved once _assimp_ is updated to correctly support exporting in these formats.
 - Textures will also be saved as **dds** or **png** depending on the compression type in the same folder.
 
+**NOTE:** If you want to use model rips for productive content, I recommend ripping them with minmode's or chrrox's Noesis scripts instead. The model ripper in this program is quite unfinished and might not satisfy you.
+
 ## **Modifying models**
 ### **Replacing model files from game to game**
 - Right-click on the model you want to replace and select **Replace**.
