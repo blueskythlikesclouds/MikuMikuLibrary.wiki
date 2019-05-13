@@ -74,7 +74,7 @@ For the files to be saved properly, you must save the files in a folder of the c
 # Models
 ## **File system**
 The location of the model files depends on the game:
-- DT, F and FT store files in the **rom\objset** folder.
+- DT, AC, F and FT store files in the **rom\objset** folder.
 - _f_ Vita stores files in the **rom\objset.psarc** file.
 - F 2nd and X store files in the **rom\data.psarc** file.
 
@@ -104,7 +104,7 @@ Model files are contained within .farc files that can be named this way:
 ### **Replacing model files from game to game**
 - Right-click on the model you want to replace and select **Replace**.
 - Select the model file with the extension **bin** and make sure that the file **\_tex.bin** is in the same folder. You can also select the .farc file that contains the file.
-- If you are porting from DT/FT to F, the model will have wrong lighting in the game. You can do two things to fix it:
+- If you are porting from DT/AC/FT to F, the model will have wrong lighting in the game. You can do two things to fix it:
   1. Right-click on the model and select **Rename all shaders to ...** and name all shaders to **BLINN**. It still won't look as good, but better than before.
   2. Replace **normal** textures with **toon curve** textures. The reason the model looks wrong is that the game confuses the **normal** textures with **toon curve** textures.
     - Each character in F contains a **toon curve** texture. You can use them.
@@ -112,12 +112,12 @@ Model files are contained within .farc files that can be named this way:
     - If you don't know what a **normal** texture or **toon curve** texture is meant to be:
       - **Normal** textures give models details that they don't normally have. These textures that are mostly blue and purple are not used by F.
       - **Toon curve** textures are very small textures consisting of black and white colors. They control the toon shading.
-- If you are porting from FT to F or DT, the bones of the model may explode. To fix:
+- If you are porting from FT to F, DT or AC, the bones of the model may explode. To fix:
   1. Save the model as **dae**.
   2. Replace the model back with the **dae** file you saved.
 - You must also transfer skin parameter files over. They are used for real-time bone physics calculations and are called **ext\_skp\_mesh\_name.txt**. You can find these files in the **rom\skin\_param** folder.
 
-### **Replacing DT/F/FT model file with F 2nd/X model file**
+### **Replacing DT/AC/F/FT model file with F 2nd/X model file**
 - Right-click on the model you want to replace and select **Replace**.
 - Select the file with the extension **osd** and make sure that **txd** and **txi** are in the same folder. You can also select the .farc file that contains the file.
 - If you port to FT, the model will not appear in the game. To fix, right-click on the model and select **Convert triangles to triangle strips**.
@@ -131,7 +131,7 @@ Model files are contained within .farc files that can be named this way:
 - Right-click the model you want to replace and select **Replace**.
 - Select the file you saved.
 - The grid in the model viewer should help you to determine if the model is imported correctly. If the model is rotated, try saving it as Y-up or Z-up from your 3D program.
-- If you are porting to DT, the bones will not move. This is because the model importer uses the **BLINN** shader in each material and **BLINN** does not move the bones in DT. You can try changing the shader of the materials to **HAIR**, **SKIN**, **CLOTH**, or **ITEM**.
+- If you are porting to DT or AC, the bones will not move. This is because the model importer uses the **BLINN** shader in each material and **BLINN** does not move the bones in DT/AC. You can try changing the shader of the materials to **HAIR**, **SKIN**, **CLOTH**, or **ITEM**.
 
 ## **Model viewer**
 When you click a model, the model is displayed in the 3D viewer in the program.
@@ -170,11 +170,11 @@ When you click on a texture, the texture is displayed in the viewer in the progr
 # Motions
 ## **File system**
 Motion files are divided into two types:
-- .bin files with multiple motions which are only available in DT, F, and FT.
+- .bin files with multiple motions which are only available in DT, AC, F, and FT.
 - .mot files that are divided which are only available in F 2nd and X.
 
 The location of the motion files depends on the game:
-- DT, F, and FT store files in the **rom\rob** folder.
+- DT, AC, F, and FT store files in the **rom\rob** folder.
 - _f_ Vita stores files in the **rom\rob.psarc** file.
 - F 2nd and X store files in the **rom\data.psarc** file.
 
@@ -206,7 +206,7 @@ Before you can port F 2nd or X motion files to other games, you need to combine 
 # Sprites
 ## **File system**
 The location of the sprite files depends on the game:
-- DT, F, and FT store files in the **rom\2d** folder.
+- DT, AC, F, and FT store files in the **rom\2d** folder.
 - _f_ Vita stores files in the **rom\2d.psarc** file.
 - F 2nd and X (across all platforms) store files in the **rom\data.psarc** file.
 
