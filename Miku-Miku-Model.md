@@ -27,9 +27,14 @@ Games that use the same game engine such as Virtua Fighter 5 and Miracle Girls F
     - [Modifying sprites](#modifying-sprites)
 
 # Requirements
-
 - .NET Framework 4.7.2
-    - If you don't use Windows, you can try using Wine or Mono.
+    - If you are on Debian/Ubuntu/Linux Mint:
+        - Add the [stable Mono repository](https://www.mono-project.com/download/stable).
+        - Install **mono-complete** and **libminizip1** packages.
+            - `sudo apt install mono-complete`
+            - `sudo apt install libminizip1`
+        - Run Miku Miku Model with Mono Runtime.
+            - `mono MikuMikuModel.exe`
 - A graphics card that supports at least OpenGL 3.3.
 
 # Configurations
