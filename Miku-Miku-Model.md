@@ -9,32 +9,32 @@ Games that use the same game engine such as Virtua Fighter 5 and Miracle Girls F
 - [Requirements](#requirements)
 - [Configurations](#configurations)
 - [Models](#models)
-    - [File system](#file-system)
-    - [Ripping models](#ripping-models)
-    - [Modifying models](#modifying-models)
-    - [Model viewer](#model-viewer)
+	- [File system](#file-system)
+	- [Ripping models](#ripping-models)
+	- [Modifying models](#modifying-models)
+	- [Model viewer](#model-viewer)
 - [Textures](#textures)
-    - [File system](#file-system-1)
-    - [Ripping textures](#ripping-textures)
-    - [Modifying textures](#modifying-textures)
-    - [Texture viewer](#texture-viewer)
+	- [File system](#file-system-1)
+	- [Ripping textures](#ripping-textures)
+	- [Modifying textures](#modifying-textures)
+	- [Texture viewer](#texture-viewer)
 - [Motions](#motions)
-    - [File system](#file-system-2)
-    - [Porting motions](#porting-motions)
+	- [File system](#file-system-2)
+	- [Porting motions](#porting-motions)
 - [Sprites](#sprites)
-    - [File system](#file-system-3)
-    - [Ripping sprites](#ripping-sprites)
-    - [Modifying sprites](#modifying-sprites)
+	- [File system](#file-system-3)
+	- [Ripping sprites](#ripping-sprites)
+	- [Modifying sprites](#modifying-sprites)
 
 # Requirements
 - .NET Framework 4.7.2
-    - If you are on Debian/Ubuntu/Linux Mint:
-        - Add the [stable Mono repository](https://www.mono-project.com/download/stable).
-        - Install **mono-complete** and **libminizip1** packages.
-            - `sudo apt install mono-complete`
-            - `sudo apt install libminizip1`
-        - Run Miku Miku Model with Mono Runtime.
-            - `mono MikuMikuModel.exe`
+	- If you are on Debian/Ubuntu/Linux Mint:
+		- Add the [stable Mono repository](https://www.mono-project.com/download/stable).
+		- Install **mono-complete** and **libminizip1** packages.
+			- `sudo apt install mono-complete`
+			- `sudo apt install libminizip1`
+		- Run Miku Miku Model with Mono Runtime.
+			- `mono MikuMikuModel.exe`
 - A graphics card that supports at least OpenGL 3.3.
 
 # Configurations
@@ -43,32 +43,32 @@ Before using this program, you need to make configuration for each game to achie
 
 - If model files are opened without a configuration set, texture names are not available.
 - If motion files are opened without a configuration set, key collections are listed directly because they cannot be grouped by bones.
-    - For this reason, you cannot port motion files from game to game without a configuration set.
+	- For this reason, you cannot port motion files from game to game without a configuration set.
 - Sprite files do not require a configuration set.
 
 Each configuration requires 4 files:
 
 - Object database
-    - The object database contains information related to each model and the subsequent meshes in the game.
-    - Required to correct mesh IDs when you save a file.
-    - The name of the file is mostly **obj_db.bin**, but if it exists in a DLC (in the case of Future Tone), it contains the **mdata\_** prefix.
-    - The file is in the folder **rom\\objset**.
+	- The object database contains information related to each model and the subsequent meshes in the game.
+	- Required to correct mesh IDs when you save a file.
+	- The name of the file is mostly **obj_db.bin**, but if it exists in a DLC (in the case of Future Tone), it contains the **mdata\_** prefix.
+	- The file is in the folder **rom\\objset**.
 - Texture database
-    - Texture database contains the name and id of each texture in the game.
-    - When you save a model file, it will be updated with new textures if there is a texture not already found in the game.
-    - The name of the file is mostly **tex_db.bin**, but if it exists in a DLC, it also contains the **mdata\_** prefix.
-    - The file is in the folder **rom\\objset**.
+	- Texture database contains the name and id of each texture in the game.
+	- When you save a model file, it will be updated with new textures if there is a texture not already found in the game.
+	- The name of the file is mostly **tex_db.bin**, but if it exists in a DLC, it also contains the **mdata\_** prefix.
+	- The file is in the folder **rom\\objset**.
 - Bone database
-    - The bone database contains information about the skeletal structure of each character in the game.
-    - Used to correct bone IDs when you save a model file.
-    - It is required to have this database to open motion files properly and port them from game to game.
-    - The name of the file is usually **bone_data** with **bin** or **bon** extension.
-    - This file is in the **rom** folder.
+	- The bone database contains information about the skeletal structure of each character in the game.
+	- Used to correct bone IDs when you save a model file.
+	- It is required to have this database to open motion files properly and port them from game to game.
+	- The name of the file is usually **bone_data** with **bin** or **bon** extension.
+	- This file is in the **rom** folder.
 - Motion database
-    - The motion database contains information about every motion in the game.
-    - It is required to have this database to open motion files properly and port them from game to game.
-    - The name of the file is usually **mot_db** with the extension **bin** or **farc**. If it is in a DLC, it has a prefix of **mdata\_**.
-    - The file is in the **rom\\rob** folder.
+	- The motion database contains information about every motion in the game.
+	- It is required to have this database to open motion files properly and port them from game to game.
+	- The name of the file is usually **mot_db** with the extension **bin** or **farc**. If it is in a DLC, it has a prefix of **mdata\_**.
+	- The file is in the **rom\\rob** folder.
 
 F 2nd and X contain only the bone database due to major changes to their databases. That's why the only database you need to configure for these games is the bone database.
 
@@ -95,26 +95,26 @@ The location of the model files depends on the game:
 Model files are contained within .farc files that can be named this way:
 
 - Files that have a suffix of **itm** contain either character models or accessory models.
-    - For example, while **mikitm.farc** contains Miku's models, **cmnitm.farc** contains various accessories.
-    - Model files are in their own small .farc files instead of being contained in large .farc files in F 2nd, X and FT. For example: mikitm001, mikitm002, etc.
+	- For example, while **mikitm.farc** contains Miku's models, **cmnitm.farc** contains various accessories.
+	- Model files are in their own small .farc files instead of being contained in large .farc files in F 2nd, X and FT. For example: mikitm001, mikitm002, etc.
 - Files containing the **stg** prefix contain stage models.
-    - For example, the **stgpv600.farc** file in F contains the stage model of Cat Food.
-    - Due to the way the textures are stored for stages, the stage models will not be shown or ripped with the textures. Stage model viewing and ripping will come in a future feature update.
-        - This does not apply to edit stages or X stages.
+	- For example, the **stgpv600.farc** file in F contains the stage model of Cat Food.
+	- Due to the way the textures are stored for stages, the stage models will not be shown or ripped with the textures. Stage model viewing and ripping will come in a future feature update.
+		- This does not apply to edit stages or X stages.
 
 ## **Ripping models**
 
 - Open the model file with the extension **bin** or **osd**. You can also open the .farc file that contains the file.
-- If the file extension is **bin** :
-    - Make sure that the file **\_tex.bin** is included with the file.
-- If the file extension is **osd** :
-    - Make sure that the **txd** and **txi** files are included with the file.
+- If the file extension is **bin**:
+	- Make sure that the file **\_tex.bin** is included with the file.
+- If the file extension is **osd**:
+	- Make sure that the **txd** and **txi** files are included with the file.
 - Right-click on the model and select **Export**.
 - Save the file as **dae**.
-    - Do not save as **fbx** or **obj** – the *assimp* library does not export correctly in these file formats, this could be resolved once *assimp* is updated to correctly support exporting in these formats.
+	- Do not save as **fbx** or **obj** – the *assimp* library does not export correctly in these file formats, this could be resolved once *assimp* is updated to correctly support exporting in these formats.
 - Textures will also be saved as **dds** or **png** depending on the compression type in the same folder.
 
-**NOTE:** If you want to use model rips for production, I recommend ripping them with minmode's or chrrox's Noesis scripts instead. The model ripper in this program is quite unfinished and might not satisfy you.
+**NOTE:** If you want to use model rips for production, I recommend ripping them with [minmode](https://www.deviantart.com/minmode/art/Update-1-2-Project-Diva-Model-Anim-Noesis-Script-798461720)'s or [chrrox](https://www.deviantart.com/chrrox/art/Project-Diva-Future-Tone-PS4-noesis-729925609)'s [Noesis](https://richwhitehouse.com/index.php?content=inc_projects.php&showproject=91) scripts instead. The model ripper in this program is quite unfinished and might not satisfy you.
 
 ## **Modifying models**
 
@@ -123,16 +123,16 @@ Model files are contained within .farc files that can be named this way:
 - Right-click on the model you want to replace and select **Replace**.
 - Select the model file with the extension **bin** and make sure that the file **\_tex.bin** is in the same folder. You can also select the .farc file that contains the file.
 - If you are porting from DT/AC/FT to F, the model will have wrong lighting in the game. You can do two things to fix it:
-    1. Right-click on the model and select **Rename all shaders to ...** and name all shaders to **BLINN**. It still won't look as good, but better than before.
-    2. Replace **normal** textures with **toon curve** textures. The reason the model looks wrong is that the game confuses the **normal** textures with **toon curve** textures.
-      - Each character in F contains a **toon curve** texture. You can use them.
-      - If you want to get better results, you can edit the **shininess** value or **specular** texture of materials.
-      - If you don't know what a **normal** texture or **toon curve** texture is meant to be:
-          - **Normal** textures give models details that they don't normally have. These textures that are mostly blue and purple are not used by F.
-          - **Toon curve** textures are very small textures consisting of black and white colors. They control the toon shading.
+	1. Right-click on the model and select **Rename all shaders to...** and name all shaders to **BLINN**. It still won't look as good, but better than before.
+	2. Replace **normal** textures with **toon curve** textures. The reason the model looks wrong is that the game confuses the **normal** textures with **toon curve** textures.
+		- Each character in F contains a **toon curve** texture. You can use them.
+		- If you want to get better results, you can edit the **shininess** value or **specular** texture of materials.
+		- If you don't know what a **normal** texture or **toon curve** texture is meant to be:
+			- **Normal** textures give models details that they don't normally have. These textures that are mostly blue and purple are not used by F.
+			- **Toon curve** textures are very small textures consisting of black and white colors. They control the toon shading.
 - If you are porting from FT to F, DT or AC, the bones of the model may explode. To fix:
-    1. Save the model as **dae**.
-    2. Replace the model back with the **dae** file you saved.
+	1. Save the model as **dae**.
+	2. Replace the model back with the **dae** file you saved.
 - You must also transfer skin parameter files over. They are used for real-time bone physics calculations and are called **ext_skp_mesh_name.txt**. You can find these files in the **rom\\skin_param** folder.
 
 ### **Replacing DT/AC/F/FT model file with F 2nd/X model file**
@@ -164,7 +164,7 @@ When you click a model, the model is displayed in the 3D viewer in the program.
 - Right mouse button: Rotate camera
 - Shift: Move the camera faster
 - Control: Move the camera more slowly
-    - Do not press the S button when using with WASD.
+	- Do not press the S button when using with WASD.
 
 # Textures
 
@@ -178,8 +178,8 @@ Same as the model file system.
 - Right click on the texture you want to rip and select **Export**.
 - Save the file as .dds or .png.
 - If you want to rip each texture at the same time:
-    - Right-click on the texture bin and select **Export All**.
-    - Select a folder to save all textures.
+	- Right-click on the texture bin and select **Export All**.
+	- Select a folder to save all textures.
 
 ## **Modifying textures**
 
@@ -225,17 +225,17 @@ Before you can port F 2nd or X motion files to other games, you need to combine 
 ## **Porting motions**
 
 1. First way: Open a file and replace it with another
-  - Open the motion file you want to replace. You can also open the .farc file that contains the file.
-  - If you are changing the main motion set file:
-    - Right-click the motion file and select **Replace**.
-    - Select a .bin or .mot file.
-  - If you want to change a motion in the file:
-    - Right-click the motion you want to replace and select **Replace**.
-    - Select a .mot file.
+	- Open the motion file you want to replace. You can also open the .farc file that contains the file.
+	- If you are changing the main motion set file:
+		- Right-click the motion file and select **Replace**.
+		- Select a .bin or .mot file.
+	- If you want to change a motion in the file:
+		- Right-click the motion you want to replace and select **Replace**.
+		- Select a .mot file.
 
 2. Second way: Open the file and save it in the folder where the configuration is made
-  - Open the motion file you want to port. You can also open the .farc file that contains the file.
-  - Save the file you opened in one of the configuration folders of the game you are porting to.
+	- Open the motion file you want to port. You can also open the .farc file that contains the file.
+	- Save the file you opened in one of the configuration folders of the game you are porting to.
 
 **IMPORTANT NOTE: Make sure the motion you are replacing has the same number of motions in the target file.**
 
