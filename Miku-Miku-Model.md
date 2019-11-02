@@ -126,6 +126,7 @@ Model files are contained within .farc files that can be named this way:
 	1. Right-click on the model and select **Rename all shaders to...** and name all shaders to **BLINN**. It still won't look as good, but better than before.
 	2. Replace **normal** textures with **toon curve** textures. The reason the model looks wrong is that the game confuses the **normal** textures with **toon curve** textures.
 		- Each character in F contains a **toon curve** texture. You can use them.
+ 			- **NOTE:** When you export a toon curve texture for this process, export as DDS instead of PNG.
 		- If you want to get better results, you can edit the **shininess** value or **specular** texture of materials.
 		- If you don't know what a **normal** texture or **toon curve** texture is meant to be:
 			- **Normal** textures give models details that they don't normally have. These textures that are mostly blue and purple are not used by F.
