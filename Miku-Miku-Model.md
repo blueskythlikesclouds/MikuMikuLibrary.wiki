@@ -4,6 +4,8 @@ This program opens models, textures, motions and sprites from all Hatsune Miku: 
 
 Games that use the same game engine such as Virtua Fighter 5 and Miracle Girls Festival are also supported.
 
+**WARNING:** This wiki is currently outdated. It'll be updated in the future to tutor in the latest version.
+
 # Content
 
 - [Requirements](#requirements)
