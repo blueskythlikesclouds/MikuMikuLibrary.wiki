@@ -4,8 +4,6 @@ This program opens models, textures, motions and sprites from all Hatsune Miku: 
 
 Games that use the same game engine such as Virtua Fighter 5 and Miracle Girls Festival are also supported.
 
-**WARNING:** This wiki is currently outdated. It'll be updated in the future to tutor in the latest version.
-
 # Content
 
 - [Requirements](#requirements)
@@ -29,15 +27,17 @@ Games that use the same game engine such as Virtua Fighter 5 and Miracle Girls F
 	- [Modifying sprites](#modifying-sprites)
 
 # Requirements
-- .NET Framework 4.7.2
-	- If you are on Debian/Ubuntu/Linux Mint:
-		- Add the [stable Mono repository](https://www.mono-project.com/download/stable).
-		- Install **mono-complete** and **libminizip1** packages.
-			- `sudo apt install mono-complete`
-			- `sudo apt install libminizip1`
-		- Run Miku Miku Model with Mono Runtime.
-			- `mono MikuMikuModel.exe`
-- A graphics card that supports at least OpenGL 3.3.
+## Windows
+You need:
+* Windows 7/8/8.1/10 with latest updates.
+* [.NET Framework 4.7.2.](https://dotnet.microsoft.com/download/dotnet-framework/thank-you/net472-web-installer)
+* Visual C++ Redist 2015/2017/2019 [x64](https://aka.ms/vs/16/release/VC_redist.x64.exe) and [x86](https://aka.ms/vs/16/release/VC_redist.x86.exe)
+
+If you don't have the dependencies, **the tools are going to crash**.
+
+## Linux
+* Install `dotnet48` with `winetricks`.
+* Run with Wine.
 
 # Configurations
 
@@ -112,11 +112,13 @@ Model files are contained within .farc files that can be named this way:
 - If the file extension is **osd**:
 	- Make sure that the **txd** and **txi** files are included with the file.
 - Right-click on the model and select **Export**.
-- Save the file as **dae**.
-	- Do not save as **fbx** or **obj** – the *assimp* library does not export correctly in these file formats, this could be resolved once *assimp* is updated to correctly support exporting in these formats.
+- Save the file as **fbx**.
 - Textures will also be saved as **dds** or **png** depending on the compression type in the same folder.
+- When opening the file in Blender, make sure to import with these settings:
+    - Primary bone axis: X
+    - Secondary bone axis: Y
 
-**NOTE:** If you want to use model rips for production, I recommend ripping them with [minmode](https://www.deviantart.com/minmode/art/Update-1-2-Project-Diva-Model-Anim-Noesis-Script-798461720)'s or [chrrox](https://www.deviantart.com/chrrox/art/Project-Diva-Future-Tone-PS4-noesis-729925609)'s [Noesis](https://richwhitehouse.com/index.php?content=inc_projects.php&showproject=91) scripts instead. The model ripper in this program is quite unfinished and might not satisfy you.
+**NOTE:** If you want to use model rips for production, I recommend ripping them with [minmode](https://www.deviantart.com/minmode/art/Update-1-2-Project-Diva-Model-Anim-Noesis-Script-798461720)'s or [chrrox](https://www.deviantart.com/chrrox/art/Project-Diva-Future-Tone-PS4-noesis-729925609)'s [Noesis](https://richwhitehouse.com/index.php?content=inc_projects.php&showproject=91) scripts instead. While the model ripper in this program is good enough for its purpose, it might not satisfy you.
 
 ## **Modifying models**
 
@@ -124,7 +126,7 @@ Model files are contained within .farc files that can be named this way:
 
 - Right-click on the model you want to replace and select **Replace**.
 - Select the model file with the extension **bin** and make sure that the file **\_tex.bin** is in the same folder. You can also select the .farc file that contains the file.
-- If you are porting from DT/AC/FT to F, the model will have wrong lighting in the game. You can do two things to fix it:
+- If you are porting from DT/AC/FT to F/F 2nd, the model will have wrong lighting in the game. You can do two things to fix it:
 	1. Right-click on the model and select **Rename all shaders to...** and name all shaders to **BLINN**. It still won't look as good, but better than before.
 	2. Replace **normal** textures with **toon curve** textures. The reason the model looks wrong is that the game confuses the **normal** textures with **toon curve** textures.
 		- Each character in F contains a **toon curve** texture. You can use them.
@@ -133,9 +135,9 @@ Model files are contained within .farc files that can be named this way:
 		- If you don't know what a **normal** texture or **toon curve** texture is meant to be:
 			- **Normal** textures give models details that they don't normally have. These textures that are mostly blue and purple are not used by F.
 			- **Toon curve** textures are very small textures consisting of black and white colors. They control the toon shading.
-- If you are porting from FT to F, DT or AC, the bones of the model may explode. To fix:
-	1. Save the model as **dae**.
-	2. Replace the model back with the **dae** file you saved.
+- If you are porting from FT to F/F 2nd, DT or AC, the bones of the model may explode. To fix:
+	1. Save the model as **fbx**.
+	2. Replace the model back with the **fbx** file you saved.
 - You must also transfer skin parameter files over. They are used for real-time bone physics calculations and are called **ext_skp_mesh_name.txt**. You can find these files in the **rom\\skin_param** folder.
 
 ### **Replacing DT/AC/F/FT model file with F 2nd/X model file**
@@ -145,11 +147,16 @@ Model files are contained within .farc files that can be named this way:
 - If you port to FT, the model will not appear in the game. To fix, right-click on the model and select **Convert triangles to triangle strips**.
 - Because skin parameter files are binary, they cannot be transferred over.
 
-### **Replacing a game model file with a custom FBX/DAE model file**
+### **Replacing a game model file with a custom FBX model file**
 
 - Be sure to work with models ripped from this program.
 - All bones in the model you are going to import must be either in the original model or in the bone database.
-- Save your model as FBX or DAE. It doesn't matter what program it is saved from.
+- Save your model as FBX. It doesn't matter what program it is saved from.
+    - For Blender, make sure to export with these settings:
+        - Primary bone axis: X
+        - Secondary bone axis: Y
+        - Apply Scalings: FBX Units Scale
+
 - Make sure the textures are in the same folder as the model you saved.
 - Right-click the model you want to replace and select **Replace**.
 - Select the file you saved.
@@ -167,7 +174,6 @@ When you click a model, the model is displayed in the 3D viewer in the program.
 - Right mouse button: Rotate camera
 - Shift: Move the camera faster
 - Control: Move the camera more slowly
-	- Do not press the S button when using with WASD.
 
 # Textures
 
@@ -187,7 +193,7 @@ Same as the model file system.
 ## **Modifying textures**
 
 - Right-click the texture you want to replace and select **Replace**.
-- Select a file with the .dds or .png extension.
+- Select a file with .dds or .png extension.
 
 ## **Texture viewer**
 
@@ -265,6 +271,6 @@ Sprite files are in .farc files that start with the **spr\_** prefix.
 - Open the .bin or .spr file that you want to modify. You can also open the .farc file that contains the file.
 - What we are going to modify here is the sprite sheets and they are located under the Texture Set node.
 - Export the sprite sheet as .png where the sprite you want to modify is located.
-- You should invert it when modifying, but don't forget to invert it again before putting it back into the file.
+- You should invert it when modifying, but don't forget to invert it again before putting it back into the file. Alternatively, you can use the options that allow you to replace/export flipped.
 - After you are done making changes, replace the sprite sheet with the .png you edited.
 - There may be a drastic increase in file size after saving, but that is nothing to worry about.
