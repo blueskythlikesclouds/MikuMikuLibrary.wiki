@@ -145,7 +145,7 @@ Model files are contained within .farc files that can be named this way:
 - Right-click on the model you want to replace and select **Replace**.
 - Select the file with the extension **osd** and make sure that **txd** and **txi** are in the same folder. You can also select the .farc file that contains the file.
 - If you port to FT, the model will not appear in the game. To fix, right-click on the model and select **Convert triangles to triangle strips**.
-- Because skin parameter files are binary, they cannot be transferred over.
+- In F 2nd/X, skin parameter files are binary files with .osp extension. They can be converted to .txt through **Tools -> Convert osage skin parameters to...**
 
 ### **Replacing a game model file with a custom FBX model file**
 
